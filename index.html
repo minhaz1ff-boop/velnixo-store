@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1e40af">
+<title>VELNIXO | Shop Smart. Live Better.</title>
+<style>
+:root{
+  --blue:#1e40af;
+  --blue-dark:#172554;
+  --blue-light:#3b82f6;
+  --sky:#eff6ff;
+  --sky-border:#bfdbfe;
+  --ink:#0f172a;
+  --muted:#64748b;
+  --bg:#f8fafc;
+  --card:#ffffff;
+  --border:#e2e8f0;
+  --green:#16a34a;
+  --red:#dc2626;
+  --gold:#f59e0b;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+.topbar{background:var(--blue-dark);color:#e0f2fe;text-align:center;padding:8px 12px;font-size:12.5px;letter-spacing:.3px}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--border);box-shadow:0 2px 10px rgba(15,23,42,.04)}
+.nav{max-width:1240px;margin:auto;padding:12px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{font-size:23px;font-weight:900;color:var(--blue);letter-spacing:1.2px;white-space:nowrap;cursor:pointer;user-select:none}
+.brand span{display:block;font-size:9.5px;font-weight:600;letter-spacing:2.4px;text-transform:uppercase;color:var(--muted);margin-top:1px}
+.search{flex:1;min-width:180px;display:flex;background:#f1f5f9;border:1px solid var(--border);border-radius:10px;padding:3px 12px;align-items:center}
+.search input{border:0;background:transparent;outline:0;width:100%;padding:8px 4px;font-size:14px;color:var(--ink)}
+.nav-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--border);background:#fff;color:var(--ink);border-radius:9px;padding:9px 13px;font-size:13.5px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:.15s;white-space:nowrap}
+.btn:hover{border-color:var(--blue-light);color:var(--blue)}
+.btn-primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+.btn-primary:hover{background:var(--blue-dark);color:#fff}
+.btn-soft{background:var(--sky);color:var(--blue);border-color:var(--sky-border)}
+.btn-danger{background:#fef2f2;color:var(--red);border-color:#fecaca}
+.btn-sm{padding:6px 10px;font-size:12px;border-radius:7px}
+.btn-full{width:100%;justify-content:center;padding:12px}
+.hero{background:linear-gradient(125deg,#1e3a8a 0%,#2563eb 60%,#3b82f6 100%);color:#fff;padding:48px 18px}
+.hero-inner{max-width:1240px;margin:auto;display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center}
+.eyebrow{display:inline-block;background:rgba(255,255,255,.16);padding:5px 12px;border-radius:20px;font-size:11.5px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase}
+.hero h1{font-size:clamp(30px,4.5vw,52px);line-height:1.1;margin:14px 0 12px;font-weight:800}
+.hero p{color:#dbeafe;font-size:16px;line-height:1.6;max-width:540px;margin:0 0 22px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+.hero-card{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:20px;padding:24px;backdrop-filter:blur(6px);display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:center}
+.hero-stat{background:rgba(255,255,255,.14);border-radius:14px;padding:14px 10px}
+.hero-stat strong{display:block;font-size:20px;margin-bottom:4px}
+.hero-stat span{font-size:12px;color:#e0f2fe}
+.wrap{max-width:1240px;margin:auto;padding:28px 18px}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+h2{font-size:24px;margin:0;color:var(--ink)}
+.sub{color:var(--muted);font-size:14px;margin:4px 0 0}
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.chip{border:1px solid var(--border);background:#fff;color:#334155;padding:8px 14px;border-radius:22px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;transition:.15s}
+.chip.active,.chip:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:.18s}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(15,23,42,.08);border-color:var(--sky-border)}
+.card-img{height:210px;background:#f1f5f9;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;position:relative}
+.card-img img{width:100%;height:100%;object-fit:cover;transition:transform .25s}
+.card:hover .card-img img{transform:scale(1.03)}
+.disc-badge{position:absolute;top:10px;left:10px;background:var(--blue);color:#fff;font-size:11px;font-weight:700;padding:4px 8px;border-radius:6px}
+.card-body{padding:14px;display:flex;flex-direction:column;flex:1}
+.cat-tag{font-size:11px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.6px}
+.card-title{font-size:15px;font-weight:700;margin:6px 0 4px;line-height:1.35;cursor:pointer}
+.rating-mini{font-size:12.5px;color:#b45309;font-weight:600;margin-bottom:6px;display:flex;align-items:center;gap:4px}
+.price-row{display:flex;align-items:baseline;gap:8px;margin:auto 0 12px}
+.price{font-size:18px;font-weight:800;color:var(--ink)}
+.mrp{font-size:13px;color:#94a3b8;text-decoration:line-through}
+.card-btns{display:flex;gap:8px}
+.empty{grid-column:1/-1;text-align:center;padding:42px 16px;color:var(--muted);background:#fff;border:1px dashed var(--border);border-radius:14px}
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.feat{background:#fff;border:1px solid var(--border);border-radius:14px;padding:18px;text-align:center}
+.feat .icon{font-size:26px;margin-bottom:6px}
+.feat strong{display:block;font-size:14px;margin-bottom:4px}
+.feat span{font-size:12.5px;color:var(--muted)}
+footer{background:var(--blue-dark);color:#cbd5e1;padding:34px 18px;margin-top:24px}
+.foot{max-width:1240px;margin:auto;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.foot h3{color:#fff;margin:0 0 8px;font-size:18px}
+.foot p{margin:0;font-size:13.5px;line-height:1.6}
+.modal{display:none;position:fixed;inset:0;background:rgba(15,23,42,.62);z-index:50;align-items:center;justify-content:center;padding:14px}
+.modal.show{display:flex}
+.panel{background:#fff;width:min(560px,100%);max-height:92vh;overflow:auto;border-radius:16px;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.panel-lg{width:min(880px,100%)}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--border);margin-bottom:14px}
+.panel-head h3{margin:0;font-size:20px;color:var(--ink)}
+.close{border:0;background:#f1f5f9;color:#334155;border-radius:50%;width:34px;height:34px;font-size:18px;cursor:pointer;flex-shrink:0}
+.field{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:9px;margin:5px 0 12px;background:#fff;color:var(--ink);font-size:14px}
+.field:focus{outline:none;border-color:var(--blue-light);box-shadow:0 0 0 3px #dbeafe}
+label{font-size:13px;font-weight:600;color:#334155}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.note{font-size:12.5px;color:var(--muted);line-height:1.5}
+.err{color:var(--red);font-size:13px;font-weight:600;margin:6px 0}
+.ok{color:var(--green);font-size:13px;font-weight:600;margin:6px 0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.badge{display:inline-block;padding:4px 10px;border-radius:20px;font-size:11.5px;font-weight:700;background:var(--sky);color:var(--blue)}
+.badge.delivered{background:#dcfce7;color:#15803d}
+.badge.shipped{background:#dbeafe;color:#1d4ed8}
+.badge.cancelled{background:#fee2e2;color:#b91c1c}
+.cart-line{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{border:1px solid var(--border);background:#fff;border-radius:6px;width:28px;height:28px;cursor:pointer;font-weight:700}
+.pd-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.pd-img-box{background:#f1f5f9;border-radius:12px;overflow:hidden;border:1px solid var(--border)}
+.pd-img-box img{width:100%;height:auto;max-height:420px;object-fit:contain;display:block;background:#fff}
+.rev-card{border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:10px;background:#f8fafc}
+.rev-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+.stars{color:var(--gold);letter-spacing:1px}
+.star-pick{display:flex;gap:6px;margin:6px 0 10px}
+.star-pick button{border:1px solid var(--border);background:#fff;border-radius:8px;padding:6px 10px;font-size:16px;cursor:pointer;color:#cbd5e1}
+.star-pick button.on{color:var(--gold);border-color:#fde68a;background:#fffbeb}
+.order-card{border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:12px;background:#fff}
+.order-info{background:#f8fafc;border:1px solid var(--border);border-radius:9px;padding:10px;margin:8px 0;font-size:13px;line-height:1.55}
+.steps{margin:14px 0 6px;padding-left:4px}
+.step{display:flex;gap:10px;position:relative;padding-bottom:14px}
+.step:last-child{padding-bottom:0}
+.step:not(:last-child)::before{content:"";position:absolute;left:11px;top:24px;bottom:0;width:2px;background:var(--border)}
+.step.done:not(:last-child)::before{background:var(--blue)}
+.step-dot{width:24px;height:24px;border-radius:50%;border:2px solid #cbd5e1;background:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#94a3b8;flex-shrink:0;z-index:1}
+.step.done .step-dot{background:var(--blue);border-color:var(--blue);color:#fff}
+.step.current .step-dot{box-shadow:0 0 0 4px #dbeafe}
+.step-body strong{display:block;font-size:13.5px}
+.step-body span{font-size:12px;color:var(--muted)}
+.admin-list-row{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--border);border-radius:10px;padding:10px;margin-bottom:8px;background:#fff}
+.admin-thumb{width:54px;height:54px;border-radius:8px;object-fit:cover;background:#f1f5f9;flex-shrink:0}
+.admin-btns{display:flex;gap:6px;flex-wrap:wrap}
+.active-status{background:var(--blue)!important;color:#fff!important;border-color:var(--blue)!important}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,1fr)}.hero-inner{grid-template-columns:1fr}.features{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.grid{grid-template-columns:repeat(2,1fr);gap:10px}.card-img{height:165px}.pd-grid{grid-template-columns:1fr}.row2{grid-template-columns:1fr}.search{order:3;flex-basis:100%}.nav-actions{margin-left:auto}.btn{padding:8px 10px;font-size:12.5px}}
+</style>
+</head>
+<body>
+
+<div class="topbar">🚚 Cash on Delivery (COD) Available Across India • HD Verified Products • Live Order Tracking</div>
+
+<header>
+  <nav class="nav">
+    <div class="brand" id="brandTrigger">VELNIXO<span>Shop Smart. Live Better.</span></div>
+    <div class="search"><input id="searchInput" type="search" placeholder="Search watches, shoes, gadgets, fashion..."></div>
+    <div class="nav-actions">
+      <button class="btn btn-soft" id="authNavBtn" onclick="openAuthModal()">👤 Login</button>
+      <button class="btn" id="myOrdersNavBtn" onclick="openMyOrders()" style="display:none">📦 My Orders</button>
+      <button class="btn btn-danger" id="adminNavBtn" onclick="openAdminModal()" style="display:none">⚙ Admin</button>
+      <button class="btn btn-primary" onclick="openCart()">🛒 Cart (<span id="cartCount">0</span>)</button>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <span class="eyebrow">Trusted Indian Reselling Store</span>
+      <h1>Everything You Need.<br>Delivered to Your Door.</h1>
+      <p>Discover trending electronics, fashion, watches, home essentials and more at smart prices with Cash on Delivery and live order tracking.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#shop" style="padding:12px 22px;font-size:15px">Shop Now</a>
+        <button class="btn" onclick="openMyOrders()" style="padding:12px 22px;font-size:15px;background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.35)">📦 My Orders</button>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-stat"><strong>HD</strong><span>Clear Product Photos</span></div>
+      <div class="hero-stat"><strong>COD</strong><span>Cash on Delivery</span></div>
+      <div class="hero-stat"><strong>Live</strong><span>Order Tracking</span></div>
+      <div class="hero-stat"><strong>★ 5</strong><span>Verified Reviews</span></div>
+    </div>
+  </div>
+</section>
+
+<main>
+  <section class="wrap" id="shop">
+    <div class="sec-head">
+      <div>
+        <h2>Explore Categories</h2>
+        <p class="sub">High-definition photos, real customer ratings &amp; easy COD checkout.</p>
+      </div>
+    </div>
+    <div class="cats" id="catBar"></div>
+    <div class="grid" id="productGrid"><div class="empty">Loading products...</div></div>
+  </section>
+
+  <section class="wrap" style="padding-top:0">
+    <div class="features">
+      <div class="feat"><div class="icon">💵</div><strong>Cash on Delivery</strong><span>Pay only when your order arrives</span></div>
+      <div class="feat"><div class="icon">📸</div><strong>HD Quality Photos</strong><span>Crystal-clear product views</span></div>
+      <div class="feat"><div class="icon">📍</div><strong>Live Tracking</strong><span>Track every step in My Orders</span></div>
+      <div class="feat"><div class="icon">⭐</div><strong>Customer Reviews</strong><span>Rate &amp; review every product</span></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot">
+    <div>
+      <h3>VELNIXO</h3>
+      <p>Shop Smart. Live Better.<br>Trending products across 10 categories with COD across India.</p>
+    </div>
+    <div>
+      <h3>Customer Support</h3>
+      <p>Need help with an order?<br><a id="footerWaLink" href="#" target="_blank" rel="noopener" style="color:#93c5fd;font-weight:700">Chat on WhatsApp</a></p>
+    </div>
+    <div style="width:100%;font-size:12px;color:#94a3b8">© <span id="year"></span> VELNIXO. All rights reserved.</div>
+  </div>
+</footer>
+
+<!-- Customer Auth Modal -->
+<div class="modal" id="authModal" onclick="if(event.target===this)closeModal('authModal')">
+  <div class="panel">
+    <div class="panel-head"><h3 id="authTitle">Customer Account</h3><button class="close" onclick="closeModal('authModal')">×</button></div>
+    <div id="loggedOutView">
+      <div class="tabs">
+        <button class="chip active" id="tabLogin" onclick="switchAuthTab('login')">Login</button>
+        <button class="chip" id="tabSignup" onclick="switchAuthTab('signup')">Create Account</button>
+      </div>
+      <div id="signupNameBox" style="display:none">
+        <label>Full Name</label>
+        <input class="field" id="authName" placeholder="Enter your full name">
+      </div>
+      <label>Email Address</label>
+      <input class="field" id="authEmail" type="email" placeholder="you@example.com">
+      <label>Password (min 6 characters)</label>
+      <input class="field" id="authPassword" type="password" placeholder="Enter password">
+      <p class="err" id="authErr"></p>
+      <button class="btn btn-primary btn-full" id="authSubmitBtn" onclick="handleAuthSubmit()">Login</button>
+      <p class="note" style="margin-top:10px">Login karne ke baad aap COD order place kar sakenge, <b>My Orders</b> mein live tracking dekh sakenge, aur products par review de sakenge.</p>
+    </div>
+    <div id="loggedInView" style="display:none">
+      <div class="order-info">
+        <strong id="accName"></strong><br>
+        <span id="accEmail" class="note"></span>
+      </div>
+      <button class="btn btn-soft btn-full" style="margin-bottom:8px" onclick="closeModal('authModal');openMyOrders()">📦 View My Orders &amp; Tracking</button>
+      <button class="btn btn-danger btn-full" onclick="handleLogout()">Logout</button>
+    </div>
+  </div>
+</div>
+
+<!-- Product Detail & Reviews Modal -->
+<div class="modal" id="pdModal" onclick="if(event.target===this)closeModal('pdModal')">
+  <div class="panel panel-lg">
+    <div class="panel-head"><h3 id="pdTitle">Product Details</h3><button class="close" onclick="closeModal('pdModal')">×</button></div>
+    <div id="pdContent"></div>
+  </div>
+</div>
+
+<!-- Cart & COD Checkout Modal -->
+<div class="modal" id="cartModal" onclick="if(event.target===this)closeModal('cartModal')">
+  <div class="panel">
+    <div class="panel-head"><h3>Shopping Cart &amp; COD Checkout</h3><button class="close" onclick="closeModal('cartModal')">×</button></div>
+    <div id="cartItems"></div>
+    <div style="display:flex;justify-content:space-between;font-size:18px;font-weight:800;padding:12px 0">
+      <span>Total Payable (COD)</span><span id="cartTotal">₹0</span>
+    </div>
+
+    <div id="checkoutFormBox">
+      <div style="font-size:12px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.8px;margin:8px 0">Delivery Details</div>
+      <label>Full Name *</label>
+      <input class="field" id="coName" placeholder="e.g. Rahul Das">
+      <div class="row2">
+        <div><label>Mobile Number *</label><input class="field" id="coPhone" type="tel" maxlength="13" placeholder="10-digit number"></div>
+        <div><label>Alternate Phone</label><input class="field" id="coAltPhone" type="tel" maxlength="13" placeholder="Optional"></div>
+      </div>
+      <label>House / Flat No., Building, Street, Area *</label>
+      <textarea class="field" id="coHouse" rows="2" placeholder="Full street address"></textarea>
+      <label>Landmark</label>
+      <input class="field" id="coLandmark" placeholder="Nearby school, temple, hospital...">
+      <div class="row2">
+        <div><label>City / Town *</label><input class="field" id="coCity" placeholder="e.g. Guwahati"></div>
+        <div><label>PIN Code *</label><input class="field" id="coPin" type="tel" maxlength="6" placeholder="6-digit PIN"></div>
+      </div>
+      <label>State *</label>
+      <select class="field" id="coState">
+        <option value="">-- Select State --</option>
+        <option>Andhra Pradesh</option><option>Arunachal Pradesh</option><option>Assam</option>
+        <option>Bihar</option><option>Chhattisgarh</option><option>Goa</option>
+        <option>Gujarat</option><option>Haryana</option><option>Himachal Pradesh</option>
+        <option>Jharkhand</option><option>Karnataka</option><option>Kerala</option>
+        <option>Madhya Pradesh</option><option>Maharashtra</option><option>Manipur</option>
+        <option>Meghalaya</option><option>Mizoram</option><option>Nagaland</option>
+        <option>Odisha</option><option>Punjab</option><option>Rajasthan</option>
+        <option>Sikkim</option><option>Tamil Nadu</option><option>Telangana</option>
+        <option>Tripura</option><option>Uttar Pradesh</option><option>Uttarakhand</option>
+        <option>West Bengal</option><option>Delhi</option><option>Chandigarh</option>
+        <option>Jammu and Kashmir</option><option>Ladakh</option><option>Puducherry</option>
+      </select>
+      <div class="order-info" style="margin:6px 0 12px">
+        <strong>Payment Method:</strong> 💵 Cash on Delivery (COD)
+      </div>
+      <p class="err" id="coErr"></p>
+      <button class="btn btn-primary btn-full" id="placeOrderBtn" onclick="placeCodOrder()">Place COD Order</button>
+    </div>
+  </div>
+</div>
+
+<!-- My Orders Modal (Live Tracking) -->
+<div class="modal" id="myOrdersModal" onclick="if(event.target===this)closeModal('myOrdersModal')">
+  <div class="panel panel-lg">
+    <div class="panel-head"><h3>📦 My Orders &amp; Live Tracking</h3><button class="close" onclick="closeModal('myOrdersModal')">×</button></div>
+    <div id="myOrdersList"><p class="note">Loading your orders...</p></div>
+  </div>
+</div>
+
+<!-- Protected Admin Dashboard Modal -->
+<div class="modal" id="adminModal" onclick="if(event.target===this)closeModal('adminModal')">
+  <div class="panel panel-lg">
+    <div class="panel-head"><h3>⚙ VELNIXO Admin Dashboard</h3><button class="close" onclick="closeModal('adminModal')">×</button></div>
+    <div class="tabs">
+      <button class="chip active" id="admTabProd" onclick="switchAdminTab('prod')">Products (HD)</button>
+      <button class="chip" id="admTabOrd" onclick="switchAdminTab('ord')">All Orders</button>
+      <button class="chip" id="admTabSet" onclick="switchAdminTab('set')">Settings</button>
+    </div>
+
+    <div id="admProdSec">
+      <h4 id="prodFormHeading" style="margin:0 0 10px">Add / Edit Product (Cloudinary HD Upload)</h4>
+      <input type="hidden" id="editProdId">
+      <label>Product Name *</label>
+      <input class="field" id="pName" placeholder="e.g. Premium Analog Leather Watch">
+      <div class="row2">
+        <div>
+          <label>Category *</label>
+          <select class="field" id="pCat"></select>
+        </div>
+        <div>
+          <label>Stock Quantity</label>
+          <input class="field" id="pStock" type="number" min="0" value="10">
+        </div>
+      </div>
+      <div class="row2">
+        <div><label>Selling Price (₹) *</label><input class="field" id="pPrice" type="number" min="1" placeholder="499"></div>
+        <div><label>MRP / Original Price (₹)</label><input class="field" id="pMrp" type="number" min="0" placeholder="999"></div>
+      </div>
+      <label>Description</label>
+      <textarea class="field" id="pDesc" rows="2" placeholder="Highlight key features, material, warranty, etc."></textarea>
+      <label>HD Product Photo (uploads to Cloudinary in full quality)</label>
+      <input class="field" id="pPhotoFile" type="file" accept="image/*">
+      <label>Or paste direct image URL (optional)</label>
+      <input class="field" id="pPhotoUrl" placeholder="https://res.cloudinary.com/...">
+      <img id="pPreview" style="display:none;width:110px;height:110px;object-fit:cover;border-radius:10px;border:1px solid var(--border);margin-bottom:10px" alt="Preview">
+      <p id="prodStatus" class="note"></p>
+      <div style="display:flex;gap:8px;margin-bottom:18px">
+        <button class="btn btn-primary" id="saveProdBtn" onclick="saveProduct()">Save Product</button>
+        <button class="btn" id="cancelEditBtn" style="display:none" onclick="resetProdForm()">Cancel</button>
+      </div>
+      <div id="adminProdList"></div>
+    </div>
+
+    <div id="admOrdSec" style="display:none">
+      <p class="note">Status button par click karte hi customer ke <b>My Orders</b> page par live update ho jaayega.</p>
+      <div id="adminOrderList"></div>
+    </div>
+
+    <div id="admSetSec" style="display:none">
+      <label>Store WhatsApp Number (91 + 10 digits)</label>
+      <input class="field" id="setWa" placeholder="919876543210">
+      <label>Cloudinary Cloud Name</label>
+      <input class="field" id="setCloud" value="zvtct0za" readonly>
+      <label>Cloudinary Upload Preset (Unsigned)</label>
+      <input class="field" id="setPreset" value="velnixo_hd">
+      <button class="btn btn-primary" onclick="saveSettings()">Save Settings</button>
+      <p id="setStatus" class="note"></p>
+    </div>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyA9qCXjn8uQHiwIi7MhRekinCl3_TUTs50",
+  authDomain: "velnixo-store.firebaseapp.com",
+  projectId: "velnixo-store",
+  storageBucket: "velnixo-store.firebasestorage.app",
+  messagingSenderId: "425368378739",
+  appId: "1:425368378739:web:ac013d0b5cfc2fca913906"
+};
+
+const ADMIN_EMAIL = "minhaz1ff@gmail.com";
+const CLOUDINARY_CLOUD_NAME = "zvtct0za";
+let CLOUDINARY_UPLOAD_PRESET = "velnixo_hd";
+
+const CATEGORIES = [
+  "Electronics",
+  "Fashion",
+  "Watches",
+  "Footwear",
+  "Home & Kitchen",
+  "Beauty & Care",
+  "Mobile Accessories",
+  "Bags & Wallets",
+  "Fitness & Sports",
+  "Gifts & Toys"
+];
+
+const STAGES = [
+  { key: "Order Placed", label: "Order Placed", sub: "Your COD order has been received" },
+  { key: "Confirmed", label: "Confirmed", sub: "Store confirmed your order" },
+  { key: "Packed", label: "Packed", sub: "Carefully packed & ready to ship" },
+  { key: "Shipped", label: "Shipped", sub: "Dispatched via courier" },
+  { key: "Out for Delivery", label: "Out for Delivery", sub: "Arriving today" },
+  { key: "Delivered", label: "Delivered", sub: "Successfully delivered" }
+];
+
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+let currentUser = null;
+let authMode = "login";
+let products = [];
+let cart = [];
+let activeCat = "All";
+let storeWa = "";
+let selectedRating = 5;
+let unsubReviews = null;
+let unsubMyOrders = null;
+let unsubAdminOrders = null;
+let adminOrdersCache = {};
+
+try { cart = JSON.parse(localStorage.getItem("velnixo_cart_v1") || "[]"); } catch(e) { cart = []; }
+document.getElementById("year").textContent = new Date().getFullYear();
+
+function esc(s) {
+  return String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" })[m]);
+}
+function cleanDigits(s) { return String(s || "").replace(/\D/g, ""); }
+function normPhone(s) {
+  let d = cleanDigits(s);
+  if (d.length === 12 && d.startsWith("91")) d = d.slice(2);
+  if (d.length === 11 && d.startsWith("0")) d = d.slice(1);
+  return d;
+}
+function isAdmin() {
+  return currentUser && (currentUser.email || "").toLowerCase() === ADMIN_EMAIL.toLowerCase();
+}
+function openModal(id) { document.getElementById(id).classList.add("show"); }
+function closeModal(id) {
+  document.getElementById(id).classList.remove("show");
+  if (id === "pdModal" && unsubReviews) { unsubReviews(); unsubReviews = null; }
+}
+function badgeClass(st) {
+  if (st === "Delivered") return "badge delivered";
+  if (st === "Shipped" || st === "Out for Delivery") return "badge shipped";
+  if (st === "Cancelled") return "badge cancelled";
+  return "badge";
+}
+
+// Init Category bars & select
+(function initCats() {
+  const bar = document.getElementById("catBar");
+  bar.innerHTML = ['All'].concat(CATEGORIES).map(c =>
+    '<button class="chip ' + (c === "All" ? "active" : "") + '" onclick="setCat(\'' + esc(c) + '\', this)">' + esc(c) + '</button>'
+  ).join("");
+  document.getElementById("pCat").innerHTML = CATEGORIES.map(c => '<option>' + esc(c) + '</option>').join("");
+})();
+
+function setCat(cat, btn) {
+  activeCat = cat;
+  document.querySelectorAll("#catBar .chip").forEach(el => el.classList.toggle("active", el === btn));
+  renderProducts();
+}
+
+// Settings listener
+db.collection("settings").doc("store").onSnapshot(doc => {
+  if (doc.exists) {
+    const d = doc.data();
+    storeWa = cleanDigits(d.whatsapp || "");
+    if (d.cloudinaryPreset) CLOUDINARY_UPLOAD_PRESET = d.cloudinaryPreset;
+    document.getElementById("setWa").value = storeWa;
+    document.getElementById("setPreset").value = CLOUDINARY_UPLOAD_PRESET;
+    const link = document.getElementById("footerWaLink");
+    link.href = storeWa.length >= 10 ? ("https://wa.me/" + storeWa) : "#";
+  }
+});
+
+// Products listener
+db.collection("products").orderBy("createdAt", "desc").onSnapshot(snap => {
+  products = snap.docs.map(d => Object.assign({ id: d.id }, d.data()));
+  renderProducts();
+  renderAdminProducts();
+}, err => {
+  document.getElementById("productGrid").innerHTML = '<div class="empty">Unable to load products: ' + esc(err.message) + '</div>';
+});
+
+document.getElementById("searchInput").addEventListener("input", renderProducts);
+
+function renderProducts() {
+  const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+  const list = products.filter(p => {
+    const mc = activeCat === "All" || p.category === activeCat;
+    const txt = ((p.name || "") + " " + (p.category || "") + " " + (p.desc || "")).toLowerCase();
+    return mc && (!q || txt.includes(q));
+  });
+  const grid = document.getElementById("productGrid");
+  if (!list.length) {
+    grid.innerHTML = '<div class="empty">No products found in this category yet.</div>';
+    return;
+  }
+  grid.innerHTML = list.map(p => {
+    const price = Number(p.price || 0);
+    const mrp = Number(p.mrp || 0);
+    const disc = mrp > price ? Math.round(((mrp - price) / mrp) * 100) : 0;
+    const imgHtml = p.photo
+      ? '<img src="' + esc(p.photo) + '" alt="' + esc(p.name) + '" loading="lazy">'
+      : '<span style="font-size:48px">📦</span>';
+    const avg = p.ratingCount ? (Number(p.ratingSum || 0) / Number(p.ratingCount)).toFixed(1) : null;
+    const ratingHtml = avg ? ('★ ' + avg + ' (' + p.ratingCount + ')') : 'New • Be first to review';
+    return '<article class="card">' +
+      '<div class="card-img" onclick="openProductDetail(\'' + esc(p.id) + '\')">' +
+        (disc > 0 ? '<span class="disc-badge">' + disc + '% OFF</span>' : '') +
+        imgHtml +
+      '</div>' +
+      '<div class="card-body">' +
+        '<div class="cat-tag">' + esc(p.category || "General") + '</div>' +
+        '<div class="card-title" onclick="openProductDetail(\'' + esc(p.id) + '\')">' + esc(p.name) + '</div>' +
+        '<div class="rating-mini">' + ratingHtml + '</div>' +
+        '<div class="price-row"><span class="price">₹' + price + '</span>' + (mrp > price ? '<span class="mrp">₹' + mrp + '</span>' : '') + '</div>' +
+        '<div class="card-btns">' +
+          '<button class="btn btn-primary btn-sm" style="flex:1;justify-content:center" onclick="addToCart(\'' + esc(p.id) + '\')">Add to Cart</button>' +
+          '<button class="btn btn-sm" onclick="openProductDetail(\'' + esc(p.id) + '\')">Details</button>' +
+        '</div>' +
+      '</div></article>';
+  }).join("");
+}
+
+// Product Detail + 1-5 Star Customer Reviews
+function openProductDetail(id) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  selectedRating = 5;
+  document.getElementById("pdTitle").textContent = p.name;
+  const price = Number(p.price || 0), mrp = Number(p.mrp || 0);
+  const imgHtml = p.photo ? '<img src="' + esc(p.photo) + '" alt="' + esc(p.name) + '">' : '<div style="padding:80px;text-align:center;font-size:64px">📦</div>';
+
+  document.getElementById("pdContent").innerHTML =
+    '<div class="pd-grid">' +
+      '<div class="pd-img-box">' + imgHtml + '</div>' +
+      '<div>' +
+        '<span class="badge">' + esc(p.category) + '</span>' +
+        '<h2 style="margin:10px 0 6px">' + esc(p.name) + '</h2>' +
+        '<div class="price-row" style="margin:8px 0 12px"><span class="price" style="font-size:24px">₹' + price + '</span>' + (mrp > price ? '<span class="mrp" style="font-size:16px">₹' + mrp + '</span>' : '') + '</div>' +
+        '<p class="note" style="font-size:14px;color:#334155">' + esc(p.desc || "High quality product with COD available across India.") + '</p>' +
+        '<div class="order-info">💵 <b>Cash on Delivery</b> available<br>🚚 Fast dispatch &amp; live tracking in <b>My Orders</b></div>' +
+        '<button class="btn btn-primary btn-full" onclick="addToCart(\'' + esc(p.id) + '\');closeModal(\'pdModal\')">🛒 Add to Cart — ₹' + price + '</button>' +
+      '</div>' +
+    '</div>' +
+    '<hr style="border:0;border-top:1px solid var(--border);margin:20px 0">' +
+    '<h3 style="margin:0 0 10px">Customer Reviews</h3>' +
+    (currentUser
+      ? '<div class="order-info" style="margin-bottom:14px">' +
+          '<label>Your Rating:</label>' +
+          '<div class="star-pick" id="starPick">' +
+            [1,2,3,4,5].map(n => '<button type="button" class="' + (n <= 5 ? "on" : "") + '" onclick="pickStar(' + n + ')">★</button>').join("") +
+          '</div>' +
+          '<textarea class="field" id="revText" rows="2" placeholder="Write your honest review about this product..."></textarea>' +
+          '<p class="err" id="revErr"></p>' +
+          '<button class="btn btn-primary btn-sm" onclick="submitReview(\'' + esc(p.id) + '\')">Submit Review</button>' +
+        '</div>'
+      : '<p class="note" style="margin-bottom:12px">Review dene ke liye pehle <a href="#" style="color:var(--blue);font-weight:700" onclick="event.preventDefault();closeModal(\'pdModal\');openAuthModal()">Login</a> karein.</p>'
+    ) +
+    '<div id="reviewsList"><p class="note">Loading reviews...</p></div>';
+
+  openModal("pdModal");
+
+  if (unsubReviews) unsubReviews();
+  unsubReviews = db.collection("products").doc(id).collection("reviews").orderBy("createdAt", "desc").onSnapshot(snap => {
+    const box = document.getElementById("reviewsList");
+    if (!box) return;
+    if (snap.empty) { box.innerHTML = '<p class="note">No reviews yet. Be the first to review!</p>'; return; }
+    box.innerHTML = snap.docs.map(d => {
+      const r = d.data();
+      const dt = r.createdAt && r.createdAt.toDate ? r.createdAt.toDate().toLocaleDateString("en-IN") : "";
+      const stars = "★".repeat(r.rating || 5) + "☆".repeat(5 - (r.rating || 5));
+      const delBtn = isAdmin() ? '<button class="btn btn-danger btn-sm" onclick="deleteReview(\'' + esc(id) + '\',\'' + esc(d.id) + '\',' + Number(r.rating || 0) + ')">Delete</button>' : "";
+      return '<div class="rev-card">' +
+        '<div class="rev-head"><div><strong>' + esc(r.userName || "Customer") + '</strong> <span class="stars">' + stars + '</span></div>' +
+        '<div style="display:flex;align-items:center;gap:8px"><span class="note">' + esc(dt) + '</span>' + delBtn + '</div></div>' +
+        '<div style="font-size:13.5px;color:#334155">' + esc(r.comment || "") + '</div></div>';
+    }).join("");
+  });
+}
+
+function pickStar(n) {
+  selectedRating = n;
+  document.querySelectorAll("#starPick button").forEach((b, i) => b.classList.toggle("on", i < n));
+}
+
+async function submitReview(prodId) {
+  if (!currentUser) { openAuthModal(); return; }
+  const txt = (document.getElementById("revText").value || "").trim();
+  const errEl = document.getElementById("revErr");
+  errEl.textContent = "";
+  if (!txt) { errEl.textContent = "Please write a short review."; return; }
+  try {
+    const userName = currentUser.displayName || (currentUser.email || "Customer").split("@")[0];
+    await db.collection("products").doc(prodId).collection("reviews").add({
+      uid: currentUser.uid,
+      userName,
+      rating: selectedRating,
+      comment: txt,
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+    await db.collection("products").doc(prodId).update({
+      ratingSum: firebase.firestore.FieldValue.increment(selectedRating),
+      ratingCount: firebase.firestore.FieldValue.increment(1)
+    });
+    document.getElementById("revText").value = "";
+  } catch(e) { errEl.textContent = "Error: " + e.message; }
+}
+
+async function deleteReview(prodId, revId, ratingVal) {
+  if (!confirm("Delete this review?")) return;
+  await db.collection("products").doc(prodId).collection("reviews").doc(revId).delete();
+  await db.collection("products").doc(prodId).update({
+    ratingSum: firebase.firestore.FieldValue.increment(-ratingVal),
+    ratingCount: firebase.firestore.FieldValue.increment(-1)
+  });
+}
+
+// Auth Handling
+function openAuthModal() { openModal("authModal"); }
+function switchAuthTab(mode) {
+  authMode = mode;
+  document.getElementById("tabLogin").classList.toggle("active", mode === "login");
+  document.getElementById("tabSignup").classList.toggle("active", mode === "signup");
+  document.getElementById("signupNameBox").style.display = mode === "signup" ? "block" : "none";
+  document.getElementById("authSubmitBtn").textContent = mode === "signup" ? "Create Account" : "Login";
+  document.getElementById("authErr").textContent = "";
+}
+
+async function handleAuthSubmit() {
+  const email = document.getElementById("authEmail").value.trim();
+  const pass = document.getElementById("authPassword").value;
+  const name = document.getElementById("authName").value.trim();
+  const errEl = document.getElementById("authErr");
+  const btn = document.getElementById("authSubmitBtn");
+  errEl.textContent = "";
+  if (!email || pass.length < 6) { errEl.textContent = "Valid email aur minimum 6-character password daalein."; return; }
+  if (authMode === "signup" && !name) { errEl.textContent = "Apna full name daalein."; return; }
+  btn.disabled = true;
+  try {
+    if (authMode === "signup") {
+      const cred = await auth.createUserWithEmailAndPassword(email, pass);
+      await cred.user.updateProfile({ displayName: name });
+    } else {
+      await auth.signInWithEmailAndPassword(email, pass);
+    }
+    document.getElementById("authPassword").value = "";
+    closeModal("authModal");
+  } catch(e) {
+    errEl.textContent = e.message;
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function handleLogout() {
+  await auth.signOut();
+  closeModal("authModal");
+}
+
+auth.onAuthStateChanged(user => {
+  currentUser = user;
+  const authBtn = document.getElementById("authNavBtn");
+  const myOrdBtn = document.getElementById("myOrdersNavBtn");
+  const admBtn = document.getElementById("adminNavBtn");
+  if (user) {
+    const shortName = (user.displayName || user.email.split("@")[0]).slice(0, 12);
+    authBtn.textContent = "👤 " + shortName;
+    myOrdBtn.style.display = "inline-flex";
+    admBtn.style.display = isAdmin() ? "inline-flex" : "none";
+    document.getElementById("loggedOutView").style.display = "none";
+    document.getElementById("loggedInView").style.display = "block";
+    document.getElementById("accName").textContent = user.displayName || "VELNIXO Customer";
+    document.getElementById("accEmail").textContent = user.email;
+    if (user.displayName && !document.getElementById("coName").value) {
+      document.getElementById("coName").value = user.displayName;
+    }
+  } else {
+    authBtn.textContent = "👤 Login";
+    myOrdBtn.style.display = "none";
+    admBtn.style.display = "none";
+    document.getElementById("loggedOutView").style.display = "block";
+    document.getElementById("loggedInView").style.display = "none";
+    if (unsubMyOrders) { unsubMyOrders(); unsubMyOrders = null; }
+    if (unsubAdminOrders) { unsubAdminOrders(); unsubAdminOrders = null; }
+  }
+});
+
+// Cart Functions
+function saveCart() {
+  localStorage.setItem("velnixo_cart_v1", JSON.stringify(cart));
+  document.getElementById("cartCount").textContent = cart.reduce((s, i) => s + i.qty, 0);
+}
+function addToCart(id) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  const ex = cart.find(x => x.id === id);
+  if (ex) ex.qty++;
+  else cart.push({ id: p.id, name: p.name, price: Number(p.price || 0), qty: 1 });
+  saveCart();
+  openCart();
+}
+function changeQty(id, d) {
+  const it = cart.find(x => x.id === id);
+  if (!it) return;
+  it.qty += d;
+  if (it.qty <= 0) cart = cart.filter(x => x.id !== id);
+  saveCart();
+  renderCart();
+}
+function renderCart() {
+  const box = document.getElementById("cartItems");
+  if (!cart.length) {
+    box.innerHTML = '<p class="note">Your cart is empty.</p>';
+    document.getElementById("cartTotal").textContent = "₹0";
+    document.getElementById("checkoutFormBox").style.display = "none";
+    return;
+  }
+  document.getElementById("checkoutFormBox").style.display = "block";
+  let total = 0;
+  box.innerHTML = cart.map(i => {
+    total += i.price * i.qty;
+    return '<div class="cart-line">' +
+      '<div><strong>' + esc(i.name) + '</strong><div class="note">₹' + i.price + ' × ' + i.qty + '</div></div>' +
+      '<div class="qty"><button onclick="changeQty(\'' + esc(i.id) + '\',-1)">−</button><span>' + i.qty + '</span><button onclick="changeQty(\'' + esc(i.id) + '\',1)">+</button></div></div>';
+  }).join("");
+  document.getElementById("cartTotal").textContent = "₹" + total;
+}
+function openCart() { renderCart(); openModal("cartModal"); }
+
+// Place COD Order (requires login so customer sees it in My Orders)
+async function placeCodOrder() {
+  const errEl = document.getElementById("coErr");
+  errEl.textContent = "";
+  if (!currentUser) {
+    closeModal("cartModal");
+    openAuthModal();
+    document.getElementById("authErr").textContent = "Order place karne se pehle apna ID login / create karein.";
+    return;
+  }
+  const name = document.getElementById("coName").value.trim();
+  const phone = normPhone(document.getElementById("coPhone").value);
+  const altPhoneRaw = document.getElementById("coAltPhone").value.trim();
+  const altPhone = altPhoneRaw ? normPhone(altPhoneRaw) : "";
+  const house = document.getElementById("coHouse").value.trim();
+  const landmark = document.getElementById("coLandmark").value.trim();
+  const city = document.getElementById("coCity").value.trim();
+  const pin = cleanDigits(document.getElementById("coPin").value);
+  const state = document.getElementById("coState").value;
+
+  if (!name) { errEl.textContent = "Full name required."; return; }
+  if (!/^[6-9]\d{9}$/.test(phone)) { errEl.textContent = "Enter valid 10-digit mobile number."; return; }
+  if (!house || !city || !/^\d{6}$/.test(pin) || !state) { errEl.textContent = "Complete all address fields with valid 6-digit PIN."; return; }
+
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  const orderId = "VLX-" + Math.floor(100000 + Math.random() * 900000);
+  const btn = document.getElementById("placeOrderBtn");
+  btn.disabled = true; btn.textContent = "Placing Order...";
+
+  try {
+    const ts = firebase.firestore.FieldValue.serverTimestamp();
+    await db.collection("orders").doc(orderId).set({
+      orderId,
+      userId: currentUser.uid,
+      userEmail: currentUser.email,
+      customerName: name,
+      customerPhone: phone,
+      customerAltPhone: altPhone,
+      address: { house, landmark, city, state, pincode: pin },
+      items: cart.map(i => ({ id: i.id, name: i.name, price: i.price, qty: i.qty })),
+      total,
+      paymentMethod: "COD",
+      status: "Order Placed",
+      statusNote: "",
+      createdAt: ts,
+      updatedAt: ts
+    });
+    cart = [];
+    saveCart();
+    closeModal("cartModal");
+    openMyOrders();
+  } catch(e) {
+    errEl.textContent = "Order failed: " + e.message;
+  } finally {
+    btn.disabled = false; btn.textContent = "Place COD Order";
+  }
+}
+
+// Customer My Orders & Live Tracking
+function openMyOrders() {
+  if (!currentUser) { openAuthModal(); return; }
+  openModal("myOrdersModal");
+  const box = document.getElementById("myOrdersList");
+  box.innerHTML = '<p class="note">Loading your orders...</p>';
+  if (unsubMyOrders) unsubMyOrders();
+  unsubMyOrders = db.collection("orders").where("userId", "==", currentUser.uid).onSnapshot(snap => {
+    if (snap.empty) {
+      box.innerHTML = '<div class="empty">You have not placed any orders yet.</div>';
+      return;
+    }
+    const docs = snap.docs.map(d => d.data()).sort((a, b) => {
+      const ta = a.createdAt && a.createdAt.seconds ? a.createdAt.seconds : 0;
+      const tb = b.createdAt && b.createdAt.seconds ? b.createdAt.seconds : 0;
+      return tb - ta;
+    });
+    box.innerHTML = docs.map(o => {
+      const st = o.status || "Order Placed";
+      const ad = o.address || {};
+      const itemsHtml = (o.items || []).map(i => "• " + esc(i.name) + " × " + i.qty + " (₹" + (i.price * i.qty) + ")").join("<br>");
+      const activeIdx = STAGES.findIndex(s => s.key === st);
+      const curIdx = activeIdx === -1 ? 0 : activeIdx;
+      const timeline = st === "Cancelled"
+        ? '<div class="err">❌ Order Cancelled' + (o.statusNote ? (': ' + esc(o.statusNote)) : '') + '</div>'
+        : '<div class="steps">' + STAGES.map((s, idx) => {
+            const cls = idx < curIdx ? "step done" : (idx === curIdx ? "step done current" : "step");
+            return '<div class="' + cls + '"><div class="step-dot">' + (idx <= curIdx ? "✓" : (idx + 1)) + '</div>' +
+              '<div class="step-body"><strong>' + s.label + '</strong><span>' + s.sub + '</span></div></div>';
+          }).join("") + '</div>';
+
+      return '<div class="order-card">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">' +
+          '<strong>#' + esc(o.orderId) + '</strong>' +
+          '<span class="' + badgeClass(st) + '">' + esc(st) + '</span>' +
+        '</div>' +
+        (o.statusNote && st !== "Cancelled" ? '<div class="order-info"><b>Courier / Update:</b> ' + esc(o.statusNote) + '</div>' : '') +
+        timeline +
+        '<div class="order-info">' + itemsHtml + '<br><strong>Total: ₹' + Number(o.total || 0) + ' (Cash on Delivery)</strong><br>' +
+        '<span class="note">Deliver to: ' + esc(ad.house || "") + ', ' + esc(ad.city || "") + ', ' + esc(ad.state || "") + ' - ' + esc(ad.pincode || "") + '</span></div>' +
+      '</div>';
+    }).join("");
+  }, err => {
+    box.innerHTML = '<p class="err">Orders error: ' + esc(err.message) + '</p>';
+  });
+}
+
+// Admin Dashboard
+function openAdminModal() {
+  if (!isAdmin()) { openAuthModal(); return; }
+  openModal("adminModal");
+  startAdminOrders();
+}
+function switchAdminTab(tab) {
+  ["prod", "ord", "set"].forEach(t => {
+    document.getElementById("admTab" + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle("active", t === tab);
+    document.getElementById("adm" + t.charAt(0).toUpperCase() + t.slice(1) + "Sec").style.display = t === tab ? "block" : "none";
+  });
+}
+
+// Cloudinary HD Image Upload
+document.getElementById("pPhotoFile").addEventListener("change", function() {
+  const f = this.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = e => { const p = document.getElementById("pPreview"); p.src = e.target.result; p.style.display = "block"; };
+  r.readAsDataURL(f);
+});
+
+async function uploadToCloudinary(file) {
+  const fd = new FormData();
+  fd.append("file", file);
+  fd.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+  const res = await fetch("https://api.cloudinary.com/v1_1/" + CLOUDINARY_CLOUD_NAME + "/image/upload", {
+    method: "POST",
+    body: fd
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error((data.error && data.error.message) || "Cloudinary upload failed. Check unsigned preset name.");
+  return data.secure_url;
+}
+
+async function saveProduct() {
+  if (!isAdmin()) return;
+  const st = document.getElementById("prodStatus");
+  const btn = document.getElementById("saveProdBtn");
+  const id = document.getElementById("editProdId").value;
+  const name = document.getElementById("pName").value.trim();
+  const category = document.getElementById("pCat").value;
+  const price = Number(document.getElementById("pPrice").value);
+  const mrp = Number(document.getElementById("pMrp").value || 0);
+  const stock = Number(document.getElementById("pStock").value || 0);
+  const desc = document.getElementById("pDesc").value.trim();
+  const file = document.getElementById("pPhotoFile").files[0];
+  let photo = document.getElementById("pPhotoUrl").value.trim();
+
+  if (!name || price <= 0) { st.className = "err"; st.textContent = "Enter product name and valid price."; return; }
+  btn.disabled = true; st.className = "note"; st.textContent = file ? "Uploading HD photo to Cloudinary..." : "Saving product...";
+  try {
+    if (file) { photo = await uploadToCloudinary(file); }
+    const payload = {
+      name, category, price, mrp: mrp > price ? mrp : 0, stock, desc, photo,
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    };
+    if (id) {
+      await db.collection("products").doc(id).update(payload);
+      st.className = "ok"; st.textContent = "Product updated!";
+    } else {
+      payload.ratingSum = 0; payload.ratingCount = 0;
+      payload.createdAt = firebase.firestore.FieldValue.serverTimestamp();
+      await db.collection("products").add(payload);
+      st.className = "ok"; st.textContent = "HD Product added live!";
+    }
+    resetProdForm(true);
+  } catch(e) {
+    st.className = "err"; st.textContent = e.message;
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function editProd(id) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  document.getElementById("editProdId").value = p.id;
+  document.getElementById("pName").value = p.name || "";
+  document.getElementById("pCat").value = p.category || CATEGORIES[0];
+  document.getElementById("pPrice").value = p.price || "";
+  document.getElementById("pMrp").value = p.mrp || "";
+  document.getElementById("pStock").value = p.stock ?? 10;
+  document.getElementById("pDesc").value = p.desc || "";
+  document.getElementById("pPhotoUrl").value = p.photo || "";
+  const prev = document.getElementById("pPreview");
+  if (p.photo) { prev.src = p.photo; prev.style.display = "block"; } else { prev.style.display = "none"; }
+  document.getElementById("cancelEditBtn").style.display = "inline-flex";
+}
+
+function resetProdForm(keepMsg) {
+  document.getElementById("editProdId").value = "";
+  document.getElementById("pName").value = "";
+  document.getElementById("pPrice").value = "";
+  document.getElementById("pMrp").value = "";
+  document.getElementById("pStock").value = 10;
+  document.getElementById("pDesc").value = "";
+  document.getElementById("pPhotoFile").value = "";
+  document.getElementById("pPhotoUrl").value = "";
+  document.getElementById("pPreview").style.display = "none";
+  document.getElementById("cancelEditBtn").style.display = "none";
+  if (!keepMsg) document.getElementById("prodStatus").textContent = "";
+}
+
+async function deleteProd(id) {
+  if (!confirm("Delete this product?")) return;
+  await db.collection("products").doc(id).delete();
+}
+
+function renderAdminProducts() {
+  const box = document.getElementById("adminProdList");
+  if (!box) return;
+  if (!products.length) { box.innerHTML = '<p class="note">No products yet.</p>'; return; }
+  box.innerHTML = products.map(p =>
+    '<div class="admin-list-row">' +
+      '<div style="display:flex;align-items:center;gap:10px">' +
+        (p.photo ? '<img class="admin-thumb" src="' + esc(p.photo) + '" alt="">' : '<div class="admin-thumb" style="display:flex;align-items:center;justify-content:center">📦</div>') +
+        '<div><strong>' + esc(p.name) + '</strong><div class="note">' + esc(p.category) + ' • ₹' + p.price + ' • Stock: ' + (p.stock ?? 0) + '</div></div>' +
+      '</div>' +
+      '<div class="admin-btns">' +
+        '<button class="btn btn-sm" onclick="editProd(\'' + esc(p.id) + '\')">Edit</button>' +
+        '<button class="btn btn-danger btn-sm" onclick="deleteProd(\'' + esc(p.id) + '\')">Delete</button>' +
+      '</div></div>'
+  ).join("");
+}
+
+function startAdminOrders() {
+  if (unsubAdminOrders) unsubAdminOrders();
+  const statuses = ["Order Placed", "Confirmed", "Packed", "Shipped", "Out for Delivery", "Delivered", "Cancelled"];
+  unsubAdminOrders = db.collection("orders").orderBy("createdAt", "desc").onSnapshot(snap => {
+    const box = document.getElementById("adminOrderList");
+    if (snap.empty) { box.innerHTML = '<p class="note">No orders yet.</p>'; return; }
+    box.innerHTML = snap.docs.map(d => {
+      const o = d.data();
+      adminOrdersCache[d.id] = o;
+      const st = o.status || "Order Placed";
+      const ad = o.address || {};
+      const itemsHtml = (o.items || []).map(i => "• " + esc(i.name) + " × " + i.qty + " (₹" + (i.price * i.qty) + ")").join("<br>");
+      const btns = statuses.map(s =>
+        '<button class="btn btn-sm ' + (s === st ? "active-status" : (s === "Cancelled" ? "btn-danger" : "")) + '" onclick="updateOrderStatus(\'' + esc(d.id) + '\',\'' + esc(s) + '\')">' + esc(s) + '</button>'
+      ).join("");
+      return '<div class="order-card">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">' +
+          '<strong>#' + esc(o.orderId || d.id) + ' — ' + esc(o.customerName) + '</strong>' +
+          '<span class="' + badgeClass(st) + '">' + esc(st) + '</span>' +
+        '</div>' +
+        '<div class="order-info">' +
+          '<b>Phone:</b> +91 ' + esc(o.customerPhone) + (o.customerAltPhone ? ' | Alt: +91 ' + esc(o.customerAltPhone) : '') + '<br>' +
+          '<b>Email:</b> ' + esc(o.userEmail || "") + '<br>' +
+          '<b>Address:</b> ' + esc(ad.house || "") + (ad.landmark ? ', Landmark: ' + esc(ad.landmark) : '') + ', ' + esc(ad.city || "") + ', ' + esc(ad.state || "") + ' - <b>' + esc(ad.pincode || "") + '</b>' +
+        '</div>' +
+        '<div style="font-size:13px;margin:6px 0">' + itemsHtml + '<br><strong>Total: ₹' + Number(o.total || 0) + ' (COD)</strong></div>' +
+        '<div class="admin-btns" style="margin:8px 0">' + btns + '</div>' +
+        '<div style="display:flex;gap:6px;margin-top:6px">' +
+          '<input class="field" style="margin:0;flex:1" id="anote_' + esc(d.id) + '" value="' + esc(o.statusNote || "") + '" placeholder="Courier / AWB note (visible to customer)">' +
+          '<button class="btn btn-sm" onclick="saveOrderNote(\'' + esc(d.id) + '\')">Save Note</button>' +
+          '<button class="btn btn-danger btn-sm" onclick="deleteAdminOrder(\'' + esc(d.id) + '\')">Delete</button>' +
+        '</div></div>';
+    }).join("");
+  });
+}
+
+async function updateOrderStatus(id, status) {
+  await db.collection("orders").doc(id).update({ status, updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
+}
+async function saveOrderNote(id) {
+  const val = document.getElementById("anote_" + id).value.trim();
+  await db.collection("orders").doc(id).update({ statusNote: val, updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
+  alert("Note saved & live for customer!");
+}
+async function deleteAdminOrder(id) {
+  if (!confirm("Delete this order?")) return;
+  await db.collection("orders").doc(id).delete();
+}
+
+async function saveSettings() {
+  const wa = cleanDigits(document.getElementById("setWa").value);
+  const preset = document.getElementById("setPreset").value.trim() || "velnixo_hd";
+  await db.collection("settings").doc("store").set({
+    whatsapp: wa,
+    cloudinaryPreset: preset,
+    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+  }, { merge: true });
+  document.getElementById("setStatus").className = "ok";
+  document.getElementById("setStatus").textContent = "Settings saved!";
+}
+
+saveCart();
+</script>
+</body>
+</html>
