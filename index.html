@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#1e40af">
+<meta name="theme-color" id="themeMeta" content="#1e40af">
 <title>VELNIXO | Shop Smart. Live Better.</title>
 <style>
 :root{
@@ -41,15 +41,14 @@ header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid 
 .btn-danger{background:#fef2f2;color:var(--red);border-color:#fecaca}
 .btn-sm{padding:6px 10px;font-size:12px;border-radius:7px}
 .btn-full{width:100%;justify-content:center;padding:12px}
-.hero{background:linear-gradient(125deg,#1e3a8a 0%,#2563eb 60%,#3b82f6 100%);color:#fff;padding:48px 18px}
+.hero{background:linear-gradient(125deg,var(--blue-dark) 0%,var(--blue) 60%,var(--blue-light) 100%);color:#fff;padding:44px 18px}
 .hero-inner{max-width:1240px;margin:auto;display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center}
-.eyebrow{display:inline-block;background:rgba(255,255,255,.16);padding:5px 12px;border-radius:20px;font-size:11.5px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase}
-.hero h1{font-size:clamp(30px,4.5vw,52px);line-height:1.1;margin:14px 0 12px;font-weight:800}
+.hero h1{font-size:clamp(30px,4.5vw,50px);line-height:1.12;margin:0 0 12px;font-weight:800}
 .hero p{color:#dbeafe;font-size:16px;line-height:1.6;max-width:540px;margin:0 0 22px}
 .hero-actions{display:flex;gap:10px;flex-wrap:wrap}
-.hero-card{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:20px;padding:24px;backdrop-filter:blur(6px);display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:center}
+.hero-card{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:20px;padding:22px;backdrop-filter:blur(6px);display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:center}
 .hero-stat{background:rgba(255,255,255,.14);border-radius:14px;padding:14px 10px}
-.hero-stat strong{display:block;font-size:20px;margin-bottom:4px}
+.hero-stat strong{display:block;font-size:19px;margin-bottom:4px}
 .hero-stat span{font-size:12px;color:#e0f2fe}
 .wrap{max-width:1240px;margin:auto;padding:28px 18px}
 .sec-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:16px;flex-wrap:wrap}
@@ -65,6 +64,7 @@ h2{font-size:24px;margin:0;color:var(--ink)}
 .card-img img{width:100%;height:100%;object-fit:cover;transition:transform .25s}
 .card:hover .card-img img{transform:scale(1.03)}
 .disc-badge{position:absolute;top:10px;left:10px;background:var(--blue);color:#fff;font-size:11px;font-weight:700;padding:4px 8px;border-radius:6px}
+.photo-count-badge{position:absolute;bottom:8px;right:8px;background:rgba(15,23,42,.7);color:#fff;font-size:11px;font-weight:600;padding:3px 7px;border-radius:6px}
 .card-body{padding:14px;display:flex;flex-direction:column;flex:1}
 .cat-tag{font-size:11px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.6px}
 .card-title{font-size:15px;font-weight:700;margin:6px 0 4px;line-height:1.35;cursor:pointer}
@@ -74,7 +74,7 @@ h2{font-size:24px;margin:0;color:var(--ink)}
 .mrp{font-size:13px;color:#94a3b8;text-decoration:line-through}
 .card-btns{display:flex;gap:8px}
 .empty{grid-column:1/-1;text-align:center;padding:42px 16px;color:var(--muted);background:#fff;border:1px dashed var(--border);border-radius:14px}
-.features{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .feat{background:#fff;border:1px solid var(--border);border-radius:14px;padding:18px;text-align:center}
 .feat .icon{font-size:26px;margin-bottom:6px}
 .feat strong{display:block;font-size:14px;margin-bottom:4px}
@@ -86,7 +86,7 @@ footer{background:var(--blue-dark);color:#cbd5e1;padding:34px 18px;margin-top:24
 .modal{display:none;position:fixed;inset:0;background:rgba(15,23,42,.62);z-index:50;align-items:center;justify-content:center;padding:14px}
 .modal.show{display:flex}
 .panel{background:#fff;width:min(560px,100%);max-height:92vh;overflow:auto;border-radius:16px;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
-.panel-lg{width:min(880px,100%)}
+.panel-lg{width:min(900px,100%)}
 .panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--border);margin-bottom:14px}
 .panel-head h3{margin:0;font-size:20px;color:var(--ink)}
 .close{border:0;background:#f1f5f9;color:#334155;border-radius:50%;width:34px;height:34px;font-size:18px;cursor:pointer;flex-shrink:0}
@@ -108,6 +108,13 @@ label{font-size:13px;font-weight:600;color:#334155}
 .pd-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
 .pd-img-box{background:#f1f5f9;border-radius:12px;overflow:hidden;border:1px solid var(--border)}
 .pd-img-box img{width:100%;height:auto;max-height:420px;object-fit:contain;display:block;background:#fff}
+.pd-thumbs{display:flex;gap:8px;overflow-x:auto;padding:8px 0 2px}
+.pd-thumbs img{width:62px;height:62px;object-fit:cover;border-radius:8px;border:2px solid var(--border);cursor:pointer;flex-shrink:0;background:#fff}
+.pd-thumbs img.active{border-color:var(--blue);box-shadow:0 0 0 2px var(--sky-border)}
+.admin-thumbs-grid{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 12px}
+.admin-thumb-wrap{position:relative;width:78px;height:78px;border-radius:10px;overflow:hidden;border:1px solid var(--border);background:#f1f5f9}
+.admin-thumb-wrap img{width:100%;height:100%;object-fit:cover}
+.admin-thumb-del{position:absolute;top:2px;right:2px;background:rgba(220,38,38,.9);color:#fff;border:0;border-radius:50%;width:20px;height:20px;font-size:12px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .rev-card{border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:10px;background:#f8fafc}
 .rev-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
 .stars{color:var(--gold);letter-spacing:1px}
@@ -130,17 +137,18 @@ label{font-size:13px;font-weight:600;color:#334155}
 .admin-thumb{width:54px;height:54px;border-radius:8px;object-fit:cover;background:#f1f5f9;flex-shrink:0}
 .admin-btns{display:flex;gap:6px;flex-wrap:wrap}
 .active-status{background:var(--blue)!important;color:#fff!important;border-color:var(--blue)!important}
+.sec-divider{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.9px;color:var(--blue);margin:16px 0 8px;padding-top:12px;border-top:1px solid var(--border)}
 @media(max-width:900px){.grid{grid-template-columns:repeat(3,1fr)}.hero-inner{grid-template-columns:1fr}.features{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:650px){.grid{grid-template-columns:repeat(2,1fr);gap:10px}.card-img{height:165px}.pd-grid{grid-template-columns:1fr}.row2{grid-template-columns:1fr}.search{order:3;flex-basis:100%}.nav-actions{margin-left:auto}.btn{padding:8px 10px;font-size:12.5px}}
+@media(max-width:650px){.grid{grid-template-columns:repeat(2,1fr);gap:10px}.card-img{height:165px}.pd-grid{grid-template-columns:1fr}.row2{grid-template-columns:1fr}.features{grid-template-columns:1fr}.search{order:3;flex-basis:100%}.nav-actions{margin-left:auto}.btn{padding:8px 10px;font-size:12.5px}}
 </style>
 </head>
 <body>
 
-<div class="topbar">🚚 Cash on Delivery (COD) Available Across India • HD Verified Products • Live Order Tracking</div>
+<div class="topbar" id="topbarText">🚚 Cash on Delivery (COD) Available Across India • Live Order Tracking</div>
 
 <header>
   <nav class="nav">
-    <div class="brand" id="brandTrigger">VELNIXO<span>Shop Smart. Live Better.</span></div>
+    <div class="brand" id="brandTrigger"><b id="storeNameHeader">VELNIXO</b><span id="taglineHeader">Shop Smart. Live Better.</span></div>
     <div class="search"><input id="searchInput" type="search" placeholder="Search watches, shoes, gadgets, fashion..."></div>
     <div class="nav-actions">
       <button class="btn btn-soft" id="authNavBtn" onclick="openAuthModal()">👤 Login</button>
@@ -151,22 +159,21 @@ label{font-size:13px;font-weight:600;color:#334155}
   </nav>
 </header>
 
-<section class="hero">
+<section class="hero" id="heroSection">
   <div class="hero-inner">
     <div>
-      <span class="eyebrow">Trusted Indian Reselling Store</span>
-      <h1>Everything You Need.<br>Delivered to Your Door.</h1>
-      <p>Discover trending electronics, fashion, watches, home essentials and more at smart prices with Cash on Delivery and live order tracking.</p>
+      <h1 id="heroTitleText">Everything You Need.<br>Delivered to Your Door.</h1>
+      <p id="heroDescText">Discover trending electronics, fashion, watches, home essentials and more at smart prices with Cash on Delivery and live order tracking.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#shop" style="padding:12px 22px;font-size:15px">Shop Now</a>
+        <a class="btn btn-primary" id="heroBtnText" href="#shop" style="padding:12px 22px;font-size:15px">Shop Now</a>
         <button class="btn" onclick="openMyOrders()" style="padding:12px 22px;font-size:15px;background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.35)">📦 My Orders</button>
       </div>
     </div>
     <div class="hero-card">
-      <div class="hero-stat"><strong>HD</strong><span>Clear Product Photos</span></div>
-      <div class="hero-stat"><strong>COD</strong><span>Cash on Delivery</span></div>
-      <div class="hero-stat"><strong>Live</strong><span>Order Tracking</span></div>
-      <div class="hero-stat"><strong>★ 5</strong><span>Verified Reviews</span></div>
+      <div class="hero-stat"><strong id="stat1Title">COD</strong><span id="stat1Sub">Cash on Delivery</span></div>
+      <div class="hero-stat"><strong id="stat2Title">Live</strong><span id="stat2Sub">Order Tracking</span></div>
+      <div class="hero-stat"><strong id="stat3Title">★ 5</strong><span id="stat3Sub">Verified Reviews</span></div>
+      <div class="hero-stat"><strong id="stat4Title">Fast</strong><span id="stat4Sub">All India Delivery</span></div>
     </div>
   </div>
 </section>
@@ -175,20 +182,19 @@ label{font-size:13px;font-weight:600;color:#334155}
   <section class="wrap" id="shop">
     <div class="sec-head">
       <div>
-        <h2>Explore Categories</h2>
-        <p class="sub">High-definition photos, real customer ratings &amp; easy COD checkout.</p>
+        <h2 id="shopTitleText">Explore Categories</h2>
+        <p class="sub" id="shopSubText">Real customer ratings &amp; easy COD checkout.</p>
       </div>
     </div>
     <div class="cats" id="catBar"></div>
     <div class="grid" id="productGrid"><div class="empty">Loading products...</div></div>
   </section>
 
-  <section class="wrap" style="padding-top:0">
+  <section class="wrap" id="featuresSection" style="padding-top:0">
     <div class="features">
-      <div class="feat"><div class="icon">💵</div><strong>Cash on Delivery</strong><span>Pay only when your order arrives</span></div>
-      <div class="feat"><div class="icon">📸</div><strong>HD Quality Photos</strong><span>Crystal-clear product views</span></div>
-      <div class="feat"><div class="icon">📍</div><strong>Live Tracking</strong><span>Track every step in My Orders</span></div>
-      <div class="feat"><div class="icon">⭐</div><strong>Customer Reviews</strong><span>Rate &amp; review every product</span></div>
+      <div class="feat"><div class="icon">💵</div><strong id="feat1Title">Cash on Delivery</strong><span id="feat1Sub">Pay only when your order arrives</span></div>
+      <div class="feat"><div class="icon">📍</div><strong id="feat2Title">Live Tracking</strong><span id="feat2Sub">Track every step in My Orders</span></div>
+      <div class="feat"><div class="icon">⭐</div><strong id="feat3Title">Customer Reviews</strong><span id="feat3Sub">Rate &amp; review every product</span></div>
     </div>
   </section>
 </main>
@@ -196,14 +202,14 @@ label{font-size:13px;font-weight:600;color:#334155}
 <footer>
   <div class="foot">
     <div>
-      <h3>VELNIXO</h3>
-      <p>Shop Smart. Live Better.<br>Trending products across 10 categories with COD across India.</p>
+      <h3 id="footerNameText">VELNIXO</h3>
+      <p id="footerDescText">Shop Smart. Live Better.<br>Trending products with COD across India.</p>
     </div>
     <div>
       <h3>Customer Support</h3>
       <p>Need help with an order?<br><a id="footerWaLink" href="#" target="_blank" rel="noopener" style="color:#93c5fd;font-weight:700">Chat on WhatsApp</a></p>
     </div>
-    <div style="width:100%;font-size:12px;color:#94a3b8">© <span id="year"></span> VELNIXO. All rights reserved.</div>
+    <div style="width:100%;font-size:12px;color:#94a3b8">© <span id="year"></span> <span id="footerCopyText">VELNIXO</span>. All rights reserved.</div>
   </div>
 </footer>
 
@@ -239,7 +245,7 @@ label{font-size:13px;font-weight:600;color:#334155}
   </div>
 </div>
 
-<!-- Product Detail & Reviews Modal -->
+<!-- Product Detail & Multiple Photos Gallery + Reviews Modal -->
 <div class="modal" id="pdModal" onclick="if(event.target===this)closeModal('pdModal')">
   <div class="panel panel-lg">
     <div class="panel-head"><h3 id="pdTitle">Product Details</h3><button class="close" onclick="closeModal('pdModal')">×</button></div>
@@ -304,18 +310,19 @@ label{font-size:13px;font-weight:600;color:#334155}
   </div>
 </div>
 
-<!-- Protected Admin Dashboard Modal -->
+<!-- Protected Admin Dashboard Modal (Full Website Control) -->
 <div class="modal" id="adminModal" onclick="if(event.target===this)closeModal('adminModal')">
   <div class="panel panel-lg">
-    <div class="panel-head"><h3>⚙ VELNIXO Admin Dashboard</h3><button class="close" onclick="closeModal('adminModal')">×</button></div>
+    <div class="panel-head"><h3>⚙ VELNIXO Full Admin Control</h3><button class="close" onclick="closeModal('adminModal')">×</button></div>
     <div class="tabs">
-      <button class="chip active" id="admTabProd" onclick="switchAdminTab('prod')">Products (HD)</button>
+      <button class="chip active" id="admTabProd" onclick="switchAdminTab('prod')">Products (Multi-Photo)</button>
       <button class="chip" id="admTabOrd" onclick="switchAdminTab('ord')">All Orders</button>
-      <button class="chip" id="admTabSet" onclick="switchAdminTab('set')">Settings</button>
+      <button class="chip" id="admTabSet" onclick="switchAdminTab('set')">Website Control</button>
     </div>
 
+    <!-- PRODUCTS TAB -->
     <div id="admProdSec">
-      <h4 id="prodFormHeading" style="margin:0 0 10px">Add / Edit Product (Cloudinary HD Upload)</h4>
+      <h4 id="prodFormHeading" style="margin:0 0 10px">Add / Edit Product (Multiple HD Photos)</h4>
       <input type="hidden" id="editProdId">
       <label>Product Name *</label>
       <input class="field" id="pName" placeholder="e.g. Premium Analog Leather Watch">
@@ -335,11 +342,19 @@ label{font-size:13px;font-weight:600;color:#334155}
       </div>
       <label>Description</label>
       <textarea class="field" id="pDesc" rows="2" placeholder="Highlight key features, material, warranty, etc."></textarea>
-      <label>HD Product Photo (uploads to Cloudinary in full quality)</label>
-      <input class="field" id="pPhotoFile" type="file" accept="image/*">
-      <label>Or paste direct image URL (optional)</label>
-      <input class="field" id="pPhotoUrl" placeholder="https://res.cloudinary.com/...">
-      <img id="pPreview" style="display:none;width:110px;height:110px;object-fit:cover;border-radius:10px;border:1px solid var(--border);margin-bottom:10px" alt="Preview">
+
+      <label>Upload Multiple HD Photos (ek saath 2, 3, 5+ photos select kar sakte hain)</label>
+      <input class="field" id="pPhotoFile" type="file" accept="image/*" multiple>
+
+      <label>Or add image URL (comma/newline separated, optional)</label>
+      <div style="display:flex;gap:8px;margin:5px 0 10px">
+        <input class="field" style="margin:0;flex:1" id="pPhotoUrl" placeholder="https://res.cloudinary.com/...">
+        <button type="button" class="btn btn-soft btn-sm" onclick="addPhotoUrlToList()">+ Add URL</button>
+      </div>
+
+      <div class="note" id="photoQueueNote">No photos selected yet.</div>
+      <div class="admin-thumbs-grid" id="pPreviewGrid"></div>
+
       <p id="prodStatus" class="note"></p>
       <div style="display:flex;gap:8px;margin-bottom:18px">
         <button class="btn btn-primary" id="saveProdBtn" onclick="saveProduct()">Save Product</button>
@@ -348,19 +363,79 @@ label{font-size:13px;font-weight:600;color:#334155}
       <div id="adminProdList"></div>
     </div>
 
+    <!-- ORDERS TAB -->
     <div id="admOrdSec" style="display:none">
       <p class="note">Status button par click karte hi customer ke <b>My Orders</b> page par live update ho jaayega.</p>
       <div id="adminOrderList"></div>
     </div>
 
+    <!-- FULL WEBSITE CONTROL TAB -->
     <div id="admSetSec" style="display:none">
+      <p class="note">Yahan se aap poori website ka naam, tagline, banner, categories, colors, WhatsApp number, footer aur sabhi sections live control kar sakte hain.</p>
+
+      <div class="sec-divider">1. Brand &amp; Top Bar</div>
+      <div class="row2">
+        <div><label>Store Name</label><input class="field" id="setStoreName" placeholder="VELNIXO"></div>
+        <div><label>Tagline</label><input class="field" id="setTagline" placeholder="Shop Smart. Live Better."></div>
+      </div>
+      <label>Top Announcement Bar Text</label>
+      <input class="field" id="setTopbar" placeholder="🚚 Cash on Delivery (COD) Available Across India">
+      <div class="row2">
+        <div><label>Primary Theme Color</label><input class="field" id="setThemeColor" type="color" value="#1e40af" style="height:44px;padding:4px"></div>
+        <div><label>Show Features Section?</label>
+          <select class="field" id="setShowFeatures">
+            <option value="yes">Yes — Show</option>
+            <option value="no">No — Hide</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="sec-divider">2. Hero Banner Section</div>
+      <label>Show Hero Banner?</label>
+      <select class="field" id="setShowHero">
+        <option value="yes">Yes — Show</option>
+        <option value="no">No — Hide</option>
+      </select>
+      <label>Hero Main Heading (use &lt;br&gt; for new line)</label>
+      <input class="field" id="setHeroTitle" placeholder="Everything You Need.<br>Delivered to Your Door.">
+      <label>Hero Description</label>
+      <textarea class="field" id="setHeroDesc" rows="2"></textarea>
+      <label>Hero Button Text</label>
+      <input class="field" id="setHeroBtn" placeholder="Shop Now">
+
+      <div class="sec-divider">3. Shop &amp; Categories Control</div>
+      <div class="row2">
+        <div><label>Shop Section Title</label><input class="field" id="setShopTitle" placeholder="Explore Categories"></div>
+        <div><label>Shop Subtitle</label><input class="field" id="setShopSub" placeholder="Real customer ratings & easy COD checkout."></div>
+      </div>
+      <label>Categories (comma se alag karke likhein — add/remove/rename kuch bhi)</label>
+      <textarea class="field" id="setCategories" rows="2" placeholder="Electronics, Fashion, Watches, Footwear, Home & Kitchen"></textarea>
+
+      <div class="sec-divider">4. Features Strip (3 Cards)</div>
+      <div class="row2">
+        <div><label>Card 1 Title</label><input class="field" id="setFeat1Title"></div>
+        <div><label>Card 1 Subtitle</label><input class="field" id="setFeat1Sub"></div>
+      </div>
+      <div class="row2">
+        <div><label>Card 2 Title</label><input class="field" id="setFeat2Title"></div>
+        <div><label>Card 2 Subtitle</label><input class="field" id="setFeat2Sub"></div>
+      </div>
+      <div class="row2">
+        <div><label>Card 3 Title</label><input class="field" id="setFeat3Title"></div>
+        <div><label>Card 3 Subtitle</label><input class="field" id="setFeat3Sub"></div>
+      </div>
+
+      <div class="sec-divider">5. Footer &amp; Support + Cloudinary</div>
+      <label>Footer Description (use &lt;br&gt; for new line)</label>
+      <textarea class="field" id="setFooterDesc" rows="2"></textarea>
       <label>Store WhatsApp Number (91 + 10 digits)</label>
       <input class="field" id="setWa" placeholder="919876543210">
-      <label>Cloudinary Cloud Name</label>
-      <input class="field" id="setCloud" value="zvtct0za" readonly>
-      <label>Cloudinary Upload Preset (Unsigned)</label>
-      <input class="field" id="setPreset" value="velnixo_hd">
-      <button class="btn btn-primary" onclick="saveSettings()">Save Settings</button>
+      <div class="row2">
+        <div><label>Cloudinary Cloud Name</label><input class="field" id="setCloud" value="zvtct0za" readonly></div>
+        <div><label>Cloudinary Upload Preset (Unsigned)</label><input class="field" id="setPreset" value="velnixo_hd"></div>
+      </div>
+
+      <button class="btn btn-primary btn-full" id="saveSetBtn" onclick="saveSettings()">💾 Save All Website Settings Live</button>
       <p id="setStatus" class="note"></p>
     </div>
   </div>
@@ -384,7 +459,7 @@ const ADMIN_EMAIL = "minhaz1ff@gmail.com";
 const CLOUDINARY_CLOUD_NAME = "zvtct0za";
 let CLOUDINARY_UPLOAD_PRESET = "velnixo_hd";
 
-const CATEGORIES = [
+const DEFAULT_CATEGORIES = [
   "Electronics",
   "Fashion",
   "Watches",
@@ -396,6 +471,30 @@ const CATEGORIES = [
   "Fitness & Sports",
   "Gifts & Toys"
 ];
+
+const DEFAULT_SETTINGS = {
+  storeName: "VELNIXO",
+  tagline: "Shop Smart. Live Better.",
+  topbar: "🚚 Cash on Delivery (COD) Available Across India • Live Order Tracking",
+  themeColor: "#1e40af",
+  showHero: "yes",
+  heroTitle: "Everything You Need.<br>Delivered to Your Door.",
+  heroDesc: "Discover trending electronics, fashion, watches, home essentials and more at smart prices with Cash on Delivery and live order tracking.",
+  heroBtn: "Shop Now",
+  shopTitle: "Explore Categories",
+  shopSub: "Real customer ratings & easy COD checkout.",
+  categories: DEFAULT_CATEGORIES.join(", "),
+  showFeatures: "yes",
+  feat1Title: "Cash on Delivery",
+  feat1Sub: "Pay only when your order arrives",
+  feat2Title: "Live Tracking",
+  feat2Sub: "Track every step in My Orders",
+  feat3Title: "Customer Reviews",
+  feat3Sub: "Rate & review every product",
+  footerDesc: "Shop Smart. Live Better.<br>Trending products with COD across India.",
+  whatsapp: "",
+  cloudinaryPreset: "velnixo_hd"
+};
 
 const STAGES = [
   { key: "Order Placed", label: "Order Placed", sub: "Your COD order has been received" },
@@ -414,7 +513,9 @@ let currentUser = null;
 let authMode = "login";
 let products = [];
 let cart = [];
+let categories = DEFAULT_CATEGORIES.slice();
 let activeCat = "All";
+let storeSettings = Object.assign({}, DEFAULT_SETTINGS);
 let storeWa = "";
 let selectedRating = 5;
 let unsubReviews = null;
@@ -422,11 +523,18 @@ let unsubMyOrders = null;
 let unsubAdminOrders = null;
 let adminOrdersCache = {};
 
+// Multi-photo state for Admin product editor
+let pendingPhotos = []; // array of URLs (existing or added URLs)
+let pendingFiles = [];  // array of File objects to upload to Cloudinary
+
 try { cart = JSON.parse(localStorage.getItem("velnixo_cart_v1") || "[]"); } catch(e) { cart = []; }
 document.getElementById("year").textContent = new Date().getFullYear();
 
 function esc(s) {
   return String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" })[m]);
+}
+function safeBr(s) {
+  return esc(s).replace(/&lt;br\s*\/?&gt;/gi, "<br>");
 }
 function cleanDigits(s) { return String(s || "").replace(/\D/g, ""); }
 function normPhone(s) {
@@ -438,11 +546,67 @@ function normPhone(s) {
 function isAdmin() {
   return currentUser && (currentUser.email || "").toLowerCase() === ADMIN_EMAIL.toLowerCase();
 }
+function getProductPhotos(p) {
+  if (Array.isArray(p.photos) && p.photos.length) return p.photos.filter(Boolean);
+  if (p.photo) return [p.photo];
+  return [];
+}
 function openModal(id) { document.getElementById(id).classList.add("show"); }
 function closeModal(id) {
   document.getElementById(id).classList.remove("show");
-  if (id === "pdModal" && unsubReviews) { unsubReviews(); unsubReviews = null; }
+  if (id === "pdModal") {
+    if (unsubReviews) { unsubReviews(); unsubReviews = null; }
+    if ((window.location.hash || "").startsWith("#product=")) {
+      history.replaceState(null, "", window.location.pathname + window.location.search);
+    }
+  }
 }
+function getProductUrl(id) {
+  return window.location.origin + window.location.pathname + "#product=" + encodeURIComponent(id);
+}
+function copyProductLink(id, btnEl) {
+  const url = getProductUrl(id);
+  const done = () => {
+    if (btnEl) {
+      const old = btnEl.textContent;
+      btnEl.textContent = "✅ Copied!";
+      setTimeout(() => { btnEl.textContent = old; }, 1800);
+    } else {
+      alert("Product link copied:\n" + url);
+    }
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(done).catch(() => prompt("Copy this product link:", url));
+  } else {
+    prompt("Copy this product link:", url);
+  }
+}
+function shareProduct(id) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  const url = getProductUrl(id);
+  const text = p.name + " — ₹" + Number(p.price || 0) + " (Cash on Delivery available)\n" + url;
+  if (navigator.share) {
+    navigator.share({ title: p.name, text: p.name + " — ₹" + Number(p.price || 0), url }).catch(() => {});
+  } else {
+    window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener");
+  }
+}
+let pendingProductHashId = null;
+function checkProductHash() {
+  const h = window.location.hash || "";
+  if (h.startsWith("#product=")) {
+    const pid = decodeURIComponent(h.slice(9)).trim();
+    if (!pid) return;
+    if (products.some(x => x.id === pid)) {
+      pendingProductHashId = null;
+      openProductDetail(pid);
+    } else {
+      pendingProductHashId = pid;
+    }
+  }
+}
+window.addEventListener("hashchange", checkProductHash);
 function badgeClass(st) {
   if (st === "Delivered") return "badge delivered";
   if (st === "Shipped" || st === "Out for Delivery") return "badge shipped";
@@ -450,14 +614,17 @@ function badgeClass(st) {
   return "badge";
 }
 
-// Init Category bars & select
-(function initCats() {
+function renderCategoriesUI() {
+  if (!categories.includes(activeCat)) activeCat = "All";
   const bar = document.getElementById("catBar");
-  bar.innerHTML = ['All'].concat(CATEGORIES).map(c =>
-    '<button class="chip ' + (c === "All" ? "active" : "") + '" onclick="setCat(\'' + esc(c) + '\', this)">' + esc(c) + '</button>'
+  bar.innerHTML = ['All'].concat(categories).map(c =>
+    '<button class="chip ' + (c === activeCat ? "active" : "") + '" onclick="setCat(\'' + esc(c) + '\', this)">' + esc(c) + '</button>'
   ).join("");
-  document.getElementById("pCat").innerHTML = CATEGORIES.map(c => '<option>' + esc(c) + '</option>').join("");
-})();
+  const pCat = document.getElementById("pCat");
+  const prevVal = pCat.value;
+  pCat.innerHTML = categories.map(c => '<option>' + esc(c) + '</option>').join("");
+  if (categories.includes(prevVal)) pCat.value = prevVal;
+}
 
 function setCat(cat, btn) {
   activeCat = cat;
@@ -465,17 +632,79 @@ function setCat(cat, btn) {
   renderProducts();
 }
 
-// Settings listener
+function applySettings(s) {
+  storeSettings = Object.assign({}, DEFAULT_SETTINGS, s || {});
+  document.title = storeSettings.storeName + " | " + storeSettings.tagline;
+  document.getElementById("storeNameHeader").textContent = storeSettings.storeName;
+  document.getElementById("taglineHeader").textContent = storeSettings.tagline;
+  document.getElementById("topbarText").textContent = storeSettings.topbar;
+  document.getElementById("footerNameText").textContent = storeSettings.storeName;
+  document.getElementById("footerCopyText").textContent = storeSettings.storeName;
+  document.getElementById("footerDescText").innerHTML = safeBr(storeSettings.footerDesc);
+
+  const color = storeSettings.themeColor || "#1e40af";
+  document.documentElement.style.setProperty("--blue", color);
+  document.getElementById("themeMeta").setAttribute("content", color);
+
+  document.getElementById("heroSection").style.display = storeSettings.showHero === "no" ? "none" : "block";
+  document.getElementById("heroTitleText").innerHTML = safeBr(storeSettings.heroTitle);
+  document.getElementById("heroDescText").textContent = storeSettings.heroDesc;
+  document.getElementById("heroBtnText").textContent = storeSettings.heroBtn || "Shop Now";
+
+  document.getElementById("shopTitleText").textContent = storeSettings.shopTitle;
+  document.getElementById("shopSubText").textContent = storeSettings.shopSub;
+
+  document.getElementById("featuresSection").style.display = storeSettings.showFeatures === "no" ? "none" : "block";
+  document.getElementById("feat1Title").textContent = storeSettings.feat1Title;
+  document.getElementById("feat1Sub").textContent = storeSettings.feat1Sub;
+  document.getElementById("feat2Title").textContent = storeSettings.feat2Title;
+  document.getElementById("feat2Sub").textContent = storeSettings.feat2Sub;
+  document.getElementById("feat3Title").textContent = storeSettings.feat3Title;
+  document.getElementById("feat3Sub").textContent = storeSettings.feat3Sub;
+
+  const parsedCats = String(storeSettings.categories || "")
+    .split(",")
+    .map(x => x.trim())
+    .filter(Boolean);
+  categories = parsedCats.length ? parsedCats : DEFAULT_CATEGORIES.slice();
+  renderCategoriesUI();
+
+  storeWa = cleanDigits(storeSettings.whatsapp || "");
+  if (storeSettings.cloudinaryPreset) CLOUDINARY_UPLOAD_PRESET = storeSettings.cloudinaryPreset;
+  const link = document.getElementById("footerWaLink");
+  link.href = storeWa.length >= 10 ? ("https://wa.me/" + storeWa) : "#";
+
+  // Populate Admin settings form
+  document.getElementById("setStoreName").value = storeSettings.storeName;
+  document.getElementById("setTagline").value = storeSettings.tagline;
+  document.getElementById("setTopbar").value = storeSettings.topbar;
+  document.getElementById("setThemeColor").value = color;
+  document.getElementById("setShowHero").value = storeSettings.showHero || "yes";
+  document.getElementById("setHeroTitle").value = storeSettings.heroTitle;
+  document.getElementById("setHeroDesc").value = storeSettings.heroDesc;
+  document.getElementById("setHeroBtn").value = storeSettings.heroBtn;
+  document.getElementById("setShopTitle").value = storeSettings.shopTitle;
+  document.getElementById("setShopSub").value = storeSettings.shopSub;
+  document.getElementById("setCategories").value = categories.join(", ");
+  document.getElementById("setShowFeatures").value = storeSettings.showFeatures || "yes";
+  document.getElementById("setFeat1Title").value = storeSettings.feat1Title;
+  document.getElementById("setFeat1Sub").value = storeSettings.feat1Sub;
+  document.getElementById("setFeat2Title").value = storeSettings.feat2Title;
+  document.getElementById("setFeat2Sub").value = storeSettings.feat2Sub;
+  document.getElementById("setFeat3Title").value = storeSettings.feat3Title;
+  document.getElementById("setFeat3Sub").value = storeSettings.feat3Sub;
+  document.getElementById("setFooterDesc").value = storeSettings.footerDesc;
+  document.getElementById("setWa").value = storeWa;
+  document.getElementById("setPreset").value = CLOUDINARY_UPLOAD_PRESET;
+}
+
+// Initial render with defaults
+applySettings(DEFAULT_SETTINGS);
+
+// Settings live listener
 db.collection("settings").doc("store").onSnapshot(doc => {
-  if (doc.exists) {
-    const d = doc.data();
-    storeWa = cleanDigits(d.whatsapp || "");
-    if (d.cloudinaryPreset) CLOUDINARY_UPLOAD_PRESET = d.cloudinaryPreset;
-    document.getElementById("setWa").value = storeWa;
-    document.getElementById("setPreset").value = CLOUDINARY_UPLOAD_PRESET;
-    const link = document.getElementById("footerWaLink");
-    link.href = storeWa.length >= 10 ? ("https://wa.me/" + storeWa) : "#";
-  }
+  if (doc.exists) applySettings(doc.data());
+  else applySettings(DEFAULT_SETTINGS);
 });
 
 // Products listener
@@ -483,6 +712,13 @@ db.collection("products").orderBy("createdAt", "desc").onSnapshot(snap => {
   products = snap.docs.map(d => Object.assign({ id: d.id }, d.data()));
   renderProducts();
   renderAdminProducts();
+  if (pendingProductHashId && products.some(x => x.id === pendingProductHashId)) {
+    const pid = pendingProductHashId;
+    pendingProductHashId = null;
+    openProductDetail(pid);
+  } else if ((window.location.hash || "").startsWith("#product=") && !document.getElementById("pdModal").classList.contains("show")) {
+    checkProductHash();
+  }
 }, err => {
   document.getElementById("productGrid").innerHTML = '<div class="empty">Unable to load products: ' + esc(err.message) + '</div>';
 });
@@ -502,11 +738,13 @@ function renderProducts() {
     return;
   }
   grid.innerHTML = list.map(p => {
+    const photos = getProductPhotos(p);
+    const mainPhoto = photos[0] || "";
     const price = Number(p.price || 0);
     const mrp = Number(p.mrp || 0);
     const disc = mrp > price ? Math.round(((mrp - price) / mrp) * 100) : 0;
-    const imgHtml = p.photo
-      ? '<img src="' + esc(p.photo) + '" alt="' + esc(p.name) + '" loading="lazy">'
+    const imgHtml = mainPhoto
+      ? '<img src="' + esc(mainPhoto) + '" alt="' + esc(p.name) + '" loading="lazy">'
       : '<span style="font-size:48px">📦</span>';
     const avg = p.ratingCount ? (Number(p.ratingSum || 0) / Number(p.ratingCount)).toFixed(1) : null;
     const ratingHtml = avg ? ('★ ' + avg + ' (' + p.ratingCount + ')') : 'New • Be first to review';
@@ -514,6 +752,7 @@ function renderProducts() {
       '<div class="card-img" onclick="openProductDetail(\'' + esc(p.id) + '\')">' +
         (disc > 0 ? '<span class="disc-badge">' + disc + '% OFF</span>' : '') +
         imgHtml +
+        (photos.length > 1 ? '<span class="photo-count-badge">+' + (photos.length - 1) + ' photos</span>' : '') +
       '</div>' +
       '<div class="card-body">' +
         '<div class="cat-tag">' + esc(p.category || "General") + '</div>' +
@@ -528,18 +767,33 @@ function renderProducts() {
   }).join("");
 }
 
-// Product Detail + 1-5 Star Customer Reviews
+// Product Detail with Multiple Photo Gallery + 1-5 Star Reviews
+function switchPdImage(url, el) {
+  const main = document.getElementById("pdMainImg");
+  if (main) main.src = url;
+  document.querySelectorAll("#pdThumbs img").forEach(img => img.classList.remove("active"));
+  if (el) el.classList.add("active");
+}
+
 function openProductDetail(id) {
   const p = products.find(x => x.id === id);
   if (!p) return;
+  const photos = getProductPhotos(p);
   selectedRating = 5;
   document.getElementById("pdTitle").textContent = p.name;
   const price = Number(p.price || 0), mrp = Number(p.mrp || 0);
-  const imgHtml = p.photo ? '<img src="' + esc(p.photo) + '" alt="' + esc(p.name) + '">' : '<div style="padding:80px;text-align:center;font-size:64px">📦</div>';
+  const imgHtml = photos.length
+    ? '<img id="pdMainImg" src="' + esc(photos[0]) + '" alt="' + esc(p.name) + '">'
+    : '<div style="padding:80px;text-align:center;font-size:64px">📦</div>';
+  const thumbsHtml = photos.length > 1
+    ? '<div class="pd-thumbs" id="pdThumbs">' +
+        photos.map((u, i) => '<img src="' + esc(u) + '" class="' + (i === 0 ? "active" : "") + '" onclick="switchPdImage(\'' + esc(u) + '\', this)" alt="">').join("") +
+      '</div>'
+    : '';
 
   document.getElementById("pdContent").innerHTML =
     '<div class="pd-grid">' +
-      '<div class="pd-img-box">' + imgHtml + '</div>' +
+      '<div><div class="pd-img-box">' + imgHtml + '</div>' + thumbsHtml + '</div>' +
       '<div>' +
         '<span class="badge">' + esc(p.category) + '</span>' +
         '<h2 style="margin:10px 0 6px">' + esc(p.name) + '</h2>' +
@@ -547,6 +801,10 @@ function openProductDetail(id) {
         '<p class="note" style="font-size:14px;color:#334155">' + esc(p.desc || "High quality product with COD available across India.") + '</p>' +
         '<div class="order-info">💵 <b>Cash on Delivery</b> available<br>🚚 Fast dispatch &amp; live tracking in <b>My Orders</b></div>' +
         '<button class="btn btn-primary btn-full" onclick="addToCart(\'' + esc(p.id) + '\');closeModal(\'pdModal\')">🛒 Add to Cart — ₹' + price + '</button>' +
+        '<div style="display:flex;gap:8px;margin-top:10px">' +
+          '<button type="button" class="btn btn-soft btn-sm" style="flex:1;justify-content:center" onclick="copyProductLink(\'' + esc(p.id) + '\', this)">🔗 Copy Link</button>' +
+          '<button type="button" class="btn btn-sm" style="flex:1;justify-content:center;background:#f0fdf4;border-color:#bbf7d0;color:#15803d" onclick="shareProduct(\'' + esc(p.id) + '\')">📲 Share on WhatsApp</button>' +
+        '</div>' +
       '</div>' +
     '</div>' +
     '<hr style="border:0;border-top:1px solid var(--border);margin:20px 0">' +
@@ -565,6 +823,9 @@ function openProductDetail(id) {
     ) +
     '<div id="reviewsList"><p class="note">Loading reviews...</p></div>';
 
+  if (window.location.hash !== "#product=" + encodeURIComponent(id)) {
+    history.replaceState(null, "", window.location.pathname + window.location.search + "#product=" + encodeURIComponent(id));
+  }
   openModal("pdModal");
 
   if (unsubReviews) unsubReviews();
@@ -734,7 +995,7 @@ function renderCart() {
 }
 function openCart() { renderCart(); openModal("cartModal"); }
 
-// Place COD Order (requires login so customer sees it in My Orders)
+// Place COD Order
 async function placeCodOrder() {
   const errEl = document.getElementById("coErr");
   errEl.textContent = "";
@@ -781,6 +1042,28 @@ async function placeCodOrder() {
       createdAt: ts,
       updatedAt: ts
     });
+    // Admin email par order notification (FormSubmit)
+    try {
+      fetch("https://formsubmit.co/ajax/" + ADMIN_EMAIL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify({
+          _subject: "New VELNIXO Order #" + orderId + " (₹" + total + ")",
+          _template: "table",
+          Order_ID: orderId,
+          Customer_Name: name,
+          Phone: "+91 " + phone,
+          Alt_Phone: altPhone ? "+91 " + altPhone : "N/A",
+          Address: house + (landmark ? ", Landmark: " + landmark : "") + ", " + city + ", " + state + " - " + pin,
+          Items: cart.map(i => i.name + " x " + i.qty + " (₹" + (i.price * i.qty) + ")").join(" | "),
+          Total_COD: "₹" + total
+        })
+      }).catch(function(){});
+    } catch (emailErr) {}
+
     cart = [];
     saveCart();
     closeModal("cartModal");
@@ -852,13 +1135,54 @@ function switchAdminTab(tab) {
   });
 }
 
-// Cloudinary HD Image Upload
+// Multi-Photo Admin Controls
+function renderAdminPhotoQueue() {
+  const grid = document.getElementById("pPreviewGrid");
+  const note = document.getElementById("photoQueueNote");
+  const total = pendingPhotos.length + pendingFiles.length;
+  note.textContent = total ? (total + " photo(s) ready (first photo will be the main cover).") : "No photos selected yet.";
+
+  const urlThumbs = pendingPhotos.map((u, idx) =>
+    '<div class="admin-thumb-wrap">' +
+      '<img src="' + esc(u) + '" alt="">' +
+      '<button type="button" class="admin-thumb-del" onclick="removePendingUrl(' + idx + ')">×</button>' +
+    '</div>'
+  );
+  const fileThumbs = pendingFiles.map((f, idx) =>
+    '<div class="admin-thumb-wrap">' +
+      '<img src="' + URL.createObjectURL(f) + '" alt="">' +
+      '<button type="button" class="admin-thumb-del" onclick="removePendingFile(' + idx + ')">×</button>' +
+    '</div>'
+  );
+  grid.innerHTML = urlThumbs.concat(fileThumbs).join("");
+}
+
+function removePendingUrl(idx) {
+  pendingPhotos.splice(idx, 1);
+  renderAdminPhotoQueue();
+}
+function removePendingFile(idx) {
+  pendingFiles.splice(idx, 1);
+  renderAdminPhotoQueue();
+}
+
+function addPhotoUrlToList() {
+  const inp = document.getElementById("pPhotoUrl");
+  const raw = inp.value.trim();
+  if (!raw) return;
+  raw.split(/[\n,]+/).map(x => x.trim()).filter(Boolean).forEach(u => {
+    if (!pendingPhotos.includes(u)) pendingPhotos.push(u);
+  });
+  inp.value = "";
+  renderAdminPhotoQueue();
+}
+
 document.getElementById("pPhotoFile").addEventListener("change", function() {
-  const f = this.files[0];
-  if (!f) return;
-  const r = new FileReader();
-  r.onload = e => { const p = document.getElementById("pPreview"); p.src = e.target.result; p.style.display = "block"; };
-  r.readAsDataURL(f);
+  const files = Array.from(this.files || []);
+  if (!files.length) return;
+  pendingFiles = pendingFiles.concat(files);
+  this.value = "";
+  renderAdminPhotoQueue();
 });
 
 async function uploadToCloudinary(file) {
@@ -885,25 +1209,42 @@ async function saveProduct() {
   const mrp = Number(document.getElementById("pMrp").value || 0);
   const stock = Number(document.getElementById("pStock").value || 0);
   const desc = document.getElementById("pDesc").value.trim();
-  const file = document.getElementById("pPhotoFile").files[0];
-  let photo = document.getElementById("pPhotoUrl").value.trim();
+
+  // Also grab any URL left in the URL box
+  const extraUrl = document.getElementById("pPhotoUrl").value.trim();
+  if (extraUrl) {
+    extraUrl.split(/[\n,]+/).map(x => x.trim()).filter(Boolean).forEach(u => {
+      if (!pendingPhotos.includes(u)) pendingPhotos.push(u);
+    });
+    document.getElementById("pPhotoUrl").value = "";
+  }
 
   if (!name || price <= 0) { st.className = "err"; st.textContent = "Enter product name and valid price."; return; }
-  btn.disabled = true; st.className = "note"; st.textContent = file ? "Uploading HD photo to Cloudinary..." : "Saving product...";
+  btn.disabled = true;
   try {
-    if (file) { photo = await uploadToCloudinary(file); }
+    const uploadedUrls = [];
+    for (let i = 0; i < pendingFiles.length; i++) {
+      st.className = "note";
+      st.textContent = "Uploading HD photo " + (i + 1) + " of " + pendingFiles.length + " to Cloudinary...";
+      const url = await uploadToCloudinary(pendingFiles[i]);
+      uploadedUrls.push(url);
+    }
+
+    const allPhotos = pendingPhotos.concat(uploadedUrls);
     const payload = {
-      name, category, price, mrp: mrp > price ? mrp : 0, stock, desc, photo,
+      name, category, price, mrp: mrp > price ? mrp : 0, stock, desc,
+      photo: allPhotos[0] || "",
+      photos: allPhotos,
       updatedAt: firebase.firestore.FieldValue.serverTimestamp()
     };
     if (id) {
       await db.collection("products").doc(id).update(payload);
-      st.className = "ok"; st.textContent = "Product updated!";
+      st.className = "ok"; st.textContent = "Product updated with " + allPhotos.length + " photo(s)!";
     } else {
       payload.ratingSum = 0; payload.ratingCount = 0;
       payload.createdAt = firebase.firestore.FieldValue.serverTimestamp();
       await db.collection("products").add(payload);
-      st.className = "ok"; st.textContent = "HD Product added live!";
+      st.className = "ok"; st.textContent = "Product added live with " + allPhotos.length + " HD photo(s)!";
     }
     resetProdForm(true);
   } catch(e) {
@@ -918,15 +1259,17 @@ function editProd(id) {
   if (!p) return;
   document.getElementById("editProdId").value = p.id;
   document.getElementById("pName").value = p.name || "";
-  document.getElementById("pCat").value = p.category || CATEGORIES[0];
+  document.getElementById("pCat").value = p.category || categories[0];
   document.getElementById("pPrice").value = p.price || "";
   document.getElementById("pMrp").value = p.mrp || "";
   document.getElementById("pStock").value = p.stock ?? 10;
   document.getElementById("pDesc").value = p.desc || "";
-  document.getElementById("pPhotoUrl").value = p.photo || "";
-  const prev = document.getElementById("pPreview");
-  if (p.photo) { prev.src = p.photo; prev.style.display = "block"; } else { prev.style.display = "none"; }
+  document.getElementById("pPhotoUrl").value = "";
+  pendingPhotos = getProductPhotos(p).slice();
+  pendingFiles = [];
+  renderAdminPhotoQueue();
   document.getElementById("cancelEditBtn").style.display = "inline-flex";
+  document.getElementById("admProdSec").scrollIntoView({ behavior: "smooth" });
 }
 
 function resetProdForm(keepMsg) {
@@ -938,7 +1281,9 @@ function resetProdForm(keepMsg) {
   document.getElementById("pDesc").value = "";
   document.getElementById("pPhotoFile").value = "";
   document.getElementById("pPhotoUrl").value = "";
-  document.getElementById("pPreview").style.display = "none";
+  pendingPhotos = [];
+  pendingFiles = [];
+  renderAdminPhotoQueue();
   document.getElementById("cancelEditBtn").style.display = "none";
   if (!keepMsg) document.getElementById("prodStatus").textContent = "";
 }
@@ -952,17 +1297,19 @@ function renderAdminProducts() {
   const box = document.getElementById("adminProdList");
   if (!box) return;
   if (!products.length) { box.innerHTML = '<p class="note">No products yet.</p>'; return; }
-  box.innerHTML = products.map(p =>
-    '<div class="admin-list-row">' +
+  box.innerHTML = products.map(p => {
+    const photos = getProductPhotos(p);
+    return '<div class="admin-list-row">' +
       '<div style="display:flex;align-items:center;gap:10px">' +
-        (p.photo ? '<img class="admin-thumb" src="' + esc(p.photo) + '" alt="">' : '<div class="admin-thumb" style="display:flex;align-items:center;justify-content:center">📦</div>') +
-        '<div><strong>' + esc(p.name) + '</strong><div class="note">' + esc(p.category) + ' • ₹' + p.price + ' • Stock: ' + (p.stock ?? 0) + '</div></div>' +
+        (photos[0] ? '<img class="admin-thumb" src="' + esc(photos[0]) + '" alt="">' : '<div class="admin-thumb" style="display:flex;align-items:center;justify-content:center">📦</div>') +
+        '<div><strong>' + esc(p.name) + '</strong><div class="note">' + esc(p.category) + ' • ₹' + p.price + ' • ' + photos.length + ' photo(s) • Stock: ' + (p.stock ?? 0) + '</div></div>' +
       '</div>' +
       '<div class="admin-btns">' +
+        '<button class="btn btn-soft btn-sm" onclick="copyProductLink(\'' + esc(p.id) + '\', this)">🔗 Copy Link</button>' +
         '<button class="btn btn-sm" onclick="editProd(\'' + esc(p.id) + '\')">Edit</button>' +
         '<button class="btn btn-danger btn-sm" onclick="deleteProd(\'' + esc(p.id) + '\')">Delete</button>' +
-      '</div></div>'
-  ).join("");
+      '</div></div>';
+  }).join("");
 }
 
 function startAdminOrders() {
@@ -1015,15 +1362,41 @@ async function deleteAdminOrder(id) {
 }
 
 async function saveSettings() {
-  const wa = cleanDigits(document.getElementById("setWa").value);
-  const preset = document.getElementById("setPreset").value.trim() || "velnixo_hd";
-  await db.collection("settings").doc("store").set({
-    whatsapp: wa,
-    cloudinaryPreset: preset,
-    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-  }, { merge: true });
-  document.getElementById("setStatus").className = "ok";
-  document.getElementById("setStatus").textContent = "Settings saved!";
+  const st = document.getElementById("setStatus");
+  const btn = document.getElementById("saveSetBtn");
+  btn.disabled = true; st.className = "note"; st.textContent = "Saving...";
+  try {
+    const payload = {
+      storeName: document.getElementById("setStoreName").value.trim() || "VELNIXO",
+      tagline: document.getElementById("setTagline").value.trim(),
+      topbar: document.getElementById("setTopbar").value.trim(),
+      themeColor: document.getElementById("setThemeColor").value || "#1e40af",
+      showHero: document.getElementById("setShowHero").value,
+      heroTitle: document.getElementById("setHeroTitle").value.trim(),
+      heroDesc: document.getElementById("setHeroDesc").value.trim(),
+      heroBtn: document.getElementById("setHeroBtn").value.trim() || "Shop Now",
+      shopTitle: document.getElementById("setShopTitle").value.trim(),
+      shopSub: document.getElementById("setShopSub").value.trim(),
+      categories: document.getElementById("setCategories").value.trim(),
+      showFeatures: document.getElementById("setShowFeatures").value,
+      feat1Title: document.getElementById("setFeat1Title").value.trim(),
+      feat1Sub: document.getElementById("setFeat1Sub").value.trim(),
+      feat2Title: document.getElementById("setFeat2Title").value.trim(),
+      feat2Sub: document.getElementById("setFeat2Sub").value.trim(),
+      feat3Title: document.getElementById("setFeat3Title").value.trim(),
+      feat3Sub: document.getElementById("setFeat3Sub").value.trim(),
+      footerDesc: document.getElementById("setFooterDesc").value.trim(),
+      whatsapp: cleanDigits(document.getElementById("setWa").value),
+      cloudinaryPreset: document.getElementById("setPreset").value.trim() || "velnixo_hd",
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    };
+    await db.collection("settings").doc("store").set(payload, { merge: true });
+    st.className = "ok"; st.textContent = "Saari website settings live save ho gayi hain!";
+  } catch(e) {
+    st.className = "err"; st.textContent = "Error: " + e.message;
+  } finally {
+    btn.disabled = false;
+  }
 }
 
 saveCart();
